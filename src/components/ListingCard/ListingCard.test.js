@@ -49,3 +49,24 @@ describe('ListingCard', () => {
     expect(tree.asFragment().firstChild).toMatchSnapshot();
   });
 });
+
+describe('getOfferDetails (QuickVenue date offers)', () => {
+  const { getOfferDetails } = require('./ListingCard');
+  const { types: sdkTypes } = require('../../util/sdkLoader');
+  const make = (amount, publicData) => ({
+    attributes: { price: new sdkTypes.Money(amount, 'AUD'), publicData },
+  });
+
+  it('computes the saving when the standard price is higher', () => {
+    expect(getOfferDetails(make(9800, { offer_date: 'Sun 22 Feb', standard_price: 140 }))).toEqual({
+      offerDate: 'Sun 22 Feb',
+      standardPrice: 140,
+      savingPercent: 30,
+    });
+  });
+
+  it('shows no saving when there is no standard price or it is not higher', () => {
+    expect(getOfferDetails(make(9800, {})).savingPercent).toBeNull();
+    expect(getOfferDetails(make(9800, { standard_price: 90 })).standardPrice).toBeNull();
+  });
+});

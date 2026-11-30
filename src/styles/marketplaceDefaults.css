@@ -56,17 +56,29 @@
   * In the future, we are planning to bring more --marketplace* CSS Properties
   * from hosted assets, which means that they could be managed through Console.
   */
-  --marketplaceColor: #6938ef; /* hsl(256, 85%, 58%) */
-  --marketplaceColorLight: #4a12e2; /* hsl(256, 85%, 48%) */
-  --marketplaceColorDark: #8d68f3; /* hsl(256, 85%, 68% */
+  --marketplaceColor: #6d28d9;
+  --marketplaceColorLight: #5b21b6;
+  --marketplaceColorDark: #8b5cf6;
+
+  /* QuickVenue redesign tokens ("evening invitation") */
+  --colorInk: #1e1530;
+  --colorInkSoft: #4a3f5c;
+  --colorInkMuted: #6b6080;
+  --colorIvory: #fbf8f3;
+  --colorSand: #f3ede4;
+  --colorLavender: #f1ebf9;
+  --colorLavenderBorder: #e4dcef;
+  --colorOffer: #ff8a4c;
+  --colorOfferInk: #9a3412;
+  --colorOfferSubtle: #ffe9dc;
 
   /** 
    * The fill color used by <PrimaryButton>
    * These might be overwritten by values from hosted assets
    */
-  --colorPrimaryButton: #138041;
-  --colorPrimaryButtonDark: #0d542a;
-  --colorPrimaryButtonLight: #1aad57;
+  --colorPrimaryButton: #6d28d9;
+  --colorPrimaryButtonDark: #5b21b6;
+  --colorPrimaryButtonLight: #7c3aed;
 
   /** 
    * The fill color used by <SecondaryButton>
@@ -83,7 +95,8 @@
   --colorStatusFinalState: var(--colorGrey600);
 
   /* ================ Font ================ */
-  --fontFamily: -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif,
+  --fontFamilyDisplay: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fontFamily: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 
   --fontWeightRegular: 400;
@@ -135,8 +148,9 @@
 
   /* ================ Border radius ================ */
 
-  --borderRadius: 2px;
-  --borderRadiusMedium: 4px;
+  --borderRadius: 10px;
+  --borderRadiusMedium: 14px;
+  --borderRadiusLarge: 22px;
 
   /* ================ Transition styles ================ */
 
@@ -221,7 +235,8 @@ body {
   text-rendering: optimizeSpeed;
   font-optical-sizing: auto;
 
-  background-color: var(--colorGrey50);
+  color: var(--colorInk);
+  background-color: var(--colorIvory);
 }
 
 ::selection {
@@ -267,9 +282,11 @@ a:hover {
 }
 
 h1 {
+  font-family: var(--fontFamilyDisplay);
+  letter-spacing: -0.02em;
   font-size: 24px;
   line-height: 24px;
-  font-weight: var(--fontWeightBlack);
+  font-weight: var(--fontWeightRegular);
   padding: 3px 0 3px 0;
   /* margin-top + n * line-height + margin-bottom => x * 6px */
   margin-top: 18px;
@@ -286,9 +303,12 @@ h1 {
 }
 
 h2 {
+  font-family: var(--fontFamilyDisplay);
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
   font-size: 21px;
   line-height: 24px;
-  font-weight: var(--fontWeightBold);
+  font-weight: var(--fontWeightMedium);
 
   padding: 4px 0 2px 0;
   /* x * 6px */
@@ -306,7 +326,10 @@ h2 {
 }
 
 h3 {
-  font-weight: var(--fontWeightBold);
+  font-family: var(--fontFamilyDisplay);
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+  font-weight: var(--fontWeightMedium);
   font-size: 18px;
   line-height: 24px;
   /* x * 6px */
@@ -626,7 +649,9 @@ textarea {
 }
 
 .h1 {
-  font-weight: var(--fontWeightBlack);
+  font-family: var(--fontFamilyDisplay);
+  letter-spacing: -0.02em;
+  font-weight: var(--fontWeightRegular);
   font-size: 24px;
   line-height: 24px;
 
@@ -646,7 +671,10 @@ textarea {
 }
 
 .h2 {
-  font-weight: var(--fontWeightBold);
+  font-family: var(--fontFamilyDisplay);
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+  font-weight: var(--fontWeightMedium);
   font-size: 21px;
   line-height: 24px;
 
@@ -666,7 +694,10 @@ textarea {
 }
 
 .h3 {
-  font-weight: var(--fontWeightBold);
+  font-family: var(--fontFamilyDisplay);
+  letter-spacing: -0.02em;
+  font-variation-settings: 'opsz' 72;
+  font-weight: var(--fontWeightMedium);
   font-size: 18px;
   line-height: 24px;
   /* x * 6px */

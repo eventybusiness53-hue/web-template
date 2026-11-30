@@ -24,6 +24,37 @@ import css from './ListingCard.module.css';
 const LazyImage = lazyLoadWithDimensions(ResponsiveImage, { nearViewportMargin: 600 });
 
 /**
+ * QuickVenue date-offer details.
+ * Reads two custom listing fields created in Sharetribe Console (Build > Listings > Listing fields):
+ * - offer_date      (text)   e.g. "Sun 22 Feb"
+ * - standard_price  (number) the venue's usual price in whole dollars, e.g. 140
+ * When the standard price is higher than the listing price, a "Save X%" badge is shown.
+ */
+export const getOfferDetails = listing => {
+  const { price, publicData } = listing?.attributes || {};
+  const offerDate = publicData?.offer_date || null;
+  const standardPrice = Number(publicData?.standard_price);
+  const offerPrice = price?.amount != null ? price.amount / 100 : null;
+  const hasSaving =
+    Number.isFinite(standardPrice) && offerPrice != null && standardPrice > offerPrice;
+  const savingPercent = hasSaving
+    ? Math.round(((standardPrice - offerPrice) / standardPrice) * 100)
+    : null;
+  return {
+    offerDate,
+    standardPrice: hasSaving ? standardPrice : null,
+    savingPercent: savingPercent > 0 ? savingPercent : null,
+  };
+};
+
+const formatWholeDollars = (value, currency = 'AUD') =>
+  new Intl.NumberFormat('en-AU', {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: 0,
+  }).format(value);
+
+/**
  * ListingCardImage
  * Component responsible for rendering the image part of the listing card.
  * It either renders the first image from the listing's images array with lazy loading,
@@ -123,6 +154,8 @@ export const ListingCard = props => {
   } = translations;
 
   const classes = classNames(rootClassName || css.root, className);
+  const { offerDate, standardPrice, savingPercent } = getOfferDetails(listing);
+  const currency = listing?.attributes?.price?.currency || 'AUD';
 
   const id = listing?.id?.uuid;
   const { title = '', publicData } = listing?.attributes || {};
@@ -155,31 +188,40 @@ export const ListingCard = props => {
       params={{ id, slug }}
       ariaLabel={cardAriaLabel}
     >
-      {showListingImage ? (
-        <ListingCardImage
-          renderSizes={renderSizes}
-          title={titlePlain}
-          listing={listing}
-          setActivePropsMaybe={setActivePropsMaybe}
-          aspectWidth={aspectWidth}
-          aspectHeight={aspectHeight}
-          variantPrefix={variantPrefix}
-          aspectRatioClassName={aspectRatioClassName}
-          lazyLoadImage={lazyLoadImage}
-        />
-      ) : (
-        <ListingCardThumbnail
-          style={cardStyle}
-          listingTitle={title}
-          className={aspectRatioClassName}
-          width={aspectWidth}
-          height={aspectHeight}
-          setActivePropsMaybe={setActivePropsMaybe}
-        />
-      )}
+      <div className={css.media}>
+        {showListingImage ? (
+          <ListingCardImage
+            renderSizes={renderSizes}
+            title={titlePlain}
+            listing={listing}
+            setActivePropsMaybe={setActivePropsMaybe}
+            aspectWidth={aspectWidth}
+            aspectHeight={aspectHeight}
+            variantPrefix={variantPrefix}
+            aspectRatioClassName={aspectRatioClassName}
+            lazyLoadImage={lazyLoadImage}
+          />
+        ) : (
+          <ListingCardThumbnail
+            style={cardStyle}
+            listingTitle={title}
+            className={aspectRatioClassName}
+            width={aspectWidth}
+            height={aspectHeight}
+            setActivePropsMaybe={setActivePropsMaybe}
+          />
+        )}
+        {offerDate ? <span className={css.offerDate}>{offerDate}</span> : null}
+        {savingPercent ? <span className={css.savingBadge}>Save {savingPercent}%</span> : null}
+      </div>
       <div className={css.info}>
         {showPrice ? (
           <div className={css.price} title={priceTooltip}>
+            {standardPrice ? (
+              <span className={css.standardPrice}>
+                {formatWholeDollars(standardPrice, currency)}
+              </span>
+            ) : null}
             {priceMessage}
           </div>
         ) : null}
