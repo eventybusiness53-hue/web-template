@@ -118,6 +118,9 @@ export const VenueDashboardPageComponent = props => {
               </H1>
             </div>
             <div className={css.headerActions}>
+              <NamedLink name="VenueInsightsPage" className={css.secondaryLink}>
+                <FormattedMessage id="VenueDashboardPage.openInsights" />
+              </NamedLink>
               <NamedLink name="VenueCalendarPage" className={css.secondaryLink}>
                 <FormattedMessage id="VenueDashboardPage.openCalendar" />
               </NamedLink>
