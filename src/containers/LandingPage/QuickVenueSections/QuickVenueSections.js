@@ -5,6 +5,13 @@ import { FormattedMessage, useIntl } from '../../../util/reactIntl';
 
 import { NamedLink } from '../../../components';
 
+import heroCoupleArch from '../../../assets/quickvenue/hero-couple-arch.jpg';
+import heroGardenCeremony from '../../../assets/quickvenue/hero-garden-ceremony.jpg';
+import heroCourtyard from '../../../assets/quickvenue/hero-courtyard.jpg';
+import occasionWedding from '../../../assets/quickvenue/occasion-wedding.jpg';
+import occasionCelebration from '../../../assets/quickvenue/occasion-celebration.jpg';
+import occasionCorporate from '../../../assets/quickvenue/occasion-corporate.jpg';
+
 import css from './QuickVenueSections.module.css';
 
 /**
@@ -127,10 +134,65 @@ export const SectionQuickVenueHero = props => {
         </div>
 
         <div className={css.collage} aria-hidden="true">
-          <div className={classNames(css.tile, css.tilePlum)} />
-          <div className={classNames(css.tile, css.tileSage)} />
-          <div className={classNames(css.tile, css.tileClay)} />
+          <img
+            src={heroGardenCeremony}
+            alt=""
+            className={classNames(css.tile, css.tileMain)}
+            loading="eager"
+          />
+          <img src={heroCoupleArch} alt="" className={classNames(css.tile, css.tileSide)} />
+          <img src={heroCourtyard} alt="" className={classNames(css.tile, css.tileBottom)} />
         </div>
+      </div>
+    </section>
+  );
+};
+
+const OCCASION_CARDS = [
+  { id: 'wedding', image: occasionWedding },
+  { id: 'celebration', image: occasionCelebration },
+  { id: 'corporate', image: occasionCorporate },
+];
+
+/** "What are you planning?" – photo cards linking to search by occasion. */
+export const SectionQuickVenueOccasions = props => {
+  const { sectionId } = props;
+  const intl = useIntl();
+  return (
+    <section id={sectionId} className={css.occasions}>
+      <div className={css.occasionsInner}>
+        <p className={css.eyebrow}>
+          <FormattedMessage id="QuickVenueSections.occasionsEyebrow" />
+        </p>
+        <h2 className={css.sectionTitle}>
+          <FormattedMessage id="QuickVenueSections.occasionsTitle" />
+        </h2>
+        <ul className={css.occasionGrid}>
+          {OCCASION_CARDS.map(card => (
+            <li key={card.id}>
+              <NamedLink
+                name="SearchPage"
+                to={{ search: `?pub_categoryLevel1=${card.id}` }}
+                className={css.occasionCard}
+              >
+                <img
+                  src={card.image}
+                  alt={intl.formatMessage({ id: `QuickVenueSections.occasionAlt.${card.id}` })}
+                  className={css.occasionImage}
+                  loading="lazy"
+                />
+                <span className={css.occasionText}>
+                  <span className={css.occasionName}>
+                    <FormattedMessage id={`QuickVenueSections.occasionCard.${card.id}`} />
+                  </span>
+                  <span className={css.occasionLink}>
+                    <FormattedMessage id="QuickVenueSections.occasionExplore" />
+                  </span>
+                </span>
+              </NamedLink>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -208,6 +270,7 @@ export const SectionQuickVenueVenueOwners = props => {
 
 export const quickVenueSectionComponents = {
   quickvenueHero: { component: SectionQuickVenueHero },
+  quickvenueOccasions: { component: SectionQuickVenueOccasions },
   quickvenueHowItWorks: { component: SectionQuickVenueHowItWorks },
   quickvenueVenueOwners: { component: SectionQuickVenueVenueOwners },
 };
@@ -232,6 +295,9 @@ export const withQuickVenueSections = pageData => {
     sectionType: 'quickvenueHero',
     sectionId: consoleHero?.sectionId || 'hero',
   };
+  const occasions = hasId('occasions')
+    ? []
+    : [{ sectionType: 'quickvenueOccasions', sectionId: 'occasions' }];
   const how = hasId('how-it-works')
     ? []
     : [{ sectionType: 'quickvenueHowItWorks', sectionId: 'how-it-works' }];
@@ -241,6 +307,6 @@ export const withQuickVenueSections = pageData => {
 
   return {
     ...pageData,
-    sections: [hero, ...rest.slice(0, 1), ...how, ...rest.slice(1), ...owners],
+    sections: [hero, ...occasions, ...rest.slice(0, 1), ...how, ...rest.slice(1), ...owners],
   };
 };

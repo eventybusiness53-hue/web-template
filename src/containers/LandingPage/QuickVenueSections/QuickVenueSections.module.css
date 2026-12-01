@@ -248,40 +248,114 @@
 
 .tile {
   position: absolute;
+  display: block;
+  object-fit: cover;
   border-radius: 28px;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background: var(--colorLavender);
+  box-shadow: 0 30px 60px -36px rgba(30, 21, 48, 0.55);
 }
 
-.tilePlum {
+.tileMain {
   left: 0;
   top: 0;
-  width: 62%;
-  height: 360px;
-  background-color: #3b2559;
-  background-image: radial-gradient(
-      circle at 30% 18%,
-      rgba(255, 215, 168, 0.55) 0 6px,
-      transparent 7px
-    ),
-    radial-gradient(circle at 60% 14%, rgba(255, 215, 168, 0.55) 0 7px, transparent 8px),
-    radial-gradient(circle at 85% 20%, rgba(255, 215, 168, 0.55) 0 6px, transparent 7px);
+  width: 64%;
+  height: 340px;
 }
 
-.tileSage {
+.tileSide {
   right: 0;
-  top: 56px;
-  width: 34%;
-  height: 240px;
-  background-color: #5e7a62;
+  top: 48px;
+  width: 32%;
+  height: 300px;
 }
 
-.tileClay {
-  right: 6%;
+.tileBottom {
+  right: 8%;
   bottom: 0;
-  width: 46%;
-  height: 230px;
-  background-color: #b8623f;
+  width: 50%;
+  height: 200px;
+}
+
+/* ---------- occasions ---------- */
+
+.occasions {
+  padding: 48px 24px 16px;
+  background: var(--colorIvory);
+
+  @media (--viewportMedium) {
+    padding: 72px 32px 24px;
+  }
+}
+
+.occasionsInner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.occasionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewportMedium) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.occasionCard {
+  position: relative;
+  display: block;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 28px;
+  color: var(--colorWhite);
+
+  &:hover {
+    text-decoration: none;
+
+    & .occasionImage {
+      transform: scale(1.03);
+    }
+  }
+
+  @media (--viewportMedium) {
+    height: 420px;
+  }
+}
+
+.occasionImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.occasionText {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 72px 24px 24px;
+  background: linear-gradient(to top, rgba(30, 21, 48, 0.85), rgba(30, 21, 48, 0));
+}
+
+.occasionName {
+  font-family: var(--fontFamilyDisplay);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.occasionLink {
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+  color: #ffcfae;
 }
 
 /* ---------- how it works ---------- */
