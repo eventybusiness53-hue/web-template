@@ -9,6 +9,7 @@ import { useIntl } from '../../util/reactIntl';
 import { requireListingImage } from '../../util/configHelpers';
 import { lazyLoadWithDimensions } from '../../util/uiHelpers';
 import { createSlug } from '../../util/urlHelpers';
+import { getOfferDetails, formatWholeDollars } from '../../util/offers';
 
 import {
   AspectRatioWrapper,
@@ -23,36 +24,7 @@ import css from './ListingCard.module.css';
 
 const LazyImage = lazyLoadWithDimensions(ResponsiveImage, { nearViewportMargin: 600 });
 
-/**
- * QuickVenue date-offer details.
- * Reads two custom listing fields created in Sharetribe Console (Build > Listings > Listing fields):
- * - offer_date      (text)   e.g. "Sun 22 Feb"
- * - standard_price  (number) the venue's usual price in whole dollars, e.g. 140
- * When the standard price is higher than the listing price, a "Save X%" badge is shown.
- */
-export const getOfferDetails = listing => {
-  const { price, publicData } = listing?.attributes || {};
-  const offerDate = publicData?.offer_date || null;
-  const standardPrice = Number(publicData?.standard_price);
-  const offerPrice = price?.amount != null ? price.amount / 100 : null;
-  const hasSaving =
-    Number.isFinite(standardPrice) && offerPrice != null && standardPrice > offerPrice;
-  const savingPercent = hasSaving
-    ? Math.round(((standardPrice - offerPrice) / standardPrice) * 100)
-    : null;
-  return {
-    offerDate,
-    standardPrice: hasSaving ? standardPrice : null,
-    savingPercent: savingPercent > 0 ? savingPercent : null,
-  };
-};
-
-const formatWholeDollars = (value, currency = 'AUD') =>
-  new Intl.NumberFormat('en-AU', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: 0,
-  }).format(value);
+export { getOfferDetails };
 
 /**
  * ListingCardImage

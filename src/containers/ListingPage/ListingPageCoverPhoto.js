@@ -52,6 +52,7 @@ import SectionHero from './SectionHero';
 import SectionReviews from './SectionReviews';
 import SectionAuthorMaybe from './SectionAuthorMaybe';
 import SectionMapMaybe from './SectionMapMaybe';
+import SectionOfferMaybe from './SectionOfferMaybe';
 import CustomListingFields from './CustomListingFields';
 import Notifications from './Notifications/Notifications';
 import ListingPageAccessWrapper from './ListingPageAccessWrapper';
@@ -297,6 +298,7 @@ export const ListingPageComponent = props => {
                 </H3>
               )}
             </div>
+            <SectionOfferMaybe listing={currentListing} />
             {showDescription && <SectionText text={description} showAsIngress />}
 
             <CustomListingFields
