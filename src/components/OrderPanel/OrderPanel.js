@@ -23,6 +23,7 @@ import {
   LISTING_STATE_PUBLISHED,
 } from '../../util/types';
 import { formatMoney } from '../../util/currency';
+import { getOfferDetails, isOfferExpired } from '../../util/offers';
 import { createSlug, parse, stringify } from '../../util/urlHelpers';
 import { userDisplayNameAsString } from '../../util/data';
 import {
@@ -190,6 +191,24 @@ const PriceMaybe = props => {
       <p className={css.price}>
         <FormattedMessage id="OrderPanel.price" values={{ priceValue, pricePerUnit }} />
       </p>
+    </div>
+  );
+};
+
+// QuickVenue: offer date and saving in the mobile call-to-action bar
+const OfferCtaLine = ({ listing }) => {
+  const { offerDate, savingPercent } = getOfferDetails(listing);
+  if (!offerDate || isOfferExpired(listing)) {
+    return null;
+  }
+  return (
+    <div className={css.offerCtaLine}>
+      <span className={css.offerCtaDate}>{offerDate}</span>
+      {savingPercent ? (
+        <span className={css.offerCtaSaving}>
+          <FormattedMessage id="OrderPanel.offerSaving" values={{ percent: savingPercent }} />
+        </span>
+      ) : null}
     </div>
   );
 };
@@ -583,6 +602,7 @@ const OrderPanel = props => {
         ) : null}
       </ModalInMobile>
       <div className={css.openOrderForm}>
+        <OfferCtaLine listing={listing} />
         <PriceMaybe
           price={price}
           publicData={publicData}

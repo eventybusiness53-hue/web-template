@@ -841,6 +841,7 @@
   "OrderPanel.listingCurrencyInvalid": "Oups, la devise de l'annonce ne correspond pas à la devise de la place de marché.",
   "OrderPanel.listingPriceMissing": "Oups, cette annonce n'a pas de prix.",
   "OrderPanel.listingPriceVariantsAreInvalid": "Oups, le prix de cette annonce n'est pas défini correctement. Veuillez contacter l'assistance.",
+  "OrderPanel.offerSaving": "-{percent}%",
   "OrderPanel.ownListing": "Ceci est votre propre annonce.",
   "OrderPanel.perUnit": "{unitType, select, day {par jour} night {par nuit} hour {par heure} other {}}",
   "OrderPanel.price": "{priceValue} {pricePerUnit}",

@@ -285,3 +285,33 @@
     padding: 0;
   }
 }
+
+/* QuickVenue: offer date and saving in the mobile call-to-action bar */
+.offerCtaLine {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-right: 14px;
+}
+
+.offerCtaDate {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: var(--fontWeightBold);
+  color: var(--colorInk);
+  white-space: nowrap;
+}
+
+.offerCtaSaving {
+  align-self: flex-start;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--colorOffer);
+  color: var(--colorInk);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: var(--fontWeightBold);
+  white-space: nowrap;
+}

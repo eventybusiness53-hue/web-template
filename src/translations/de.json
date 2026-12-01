@@ -841,6 +841,7 @@
   "OrderPanel.listingCurrencyInvalid": "Hoppla, die Währung des Eintrags stimmt nicht mit der Währung des Marktplatzes überein.",
   "OrderPanel.listingPriceMissing": "Hoppla, dieser Eintrag hat keinen Preis!",
   "OrderPanel.listingPriceVariantsAreInvalid": "Hoppla, die Preisgestaltung dieses Eintrags ist nicht korrekt eingestellt. Bitte wende dich an den Support.",
+  "OrderPanel.offerSaving": "{percent}% sparen",
   "OrderPanel.ownListing": "Das ist dein eigener Eintrag.",
   "OrderPanel.perUnit": "{unitType, select, day {pro Tag} night {pro Nacht} hour {pro Stunde} other {}}",
   "OrderPanel.price": "{priceValue} {pricePerUnit}",

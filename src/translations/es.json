@@ -841,6 +841,7 @@
   "OrderPanel.listingCurrencyInvalid": "La moneda del anuncio no coincide con la moneda del marketplace.",
   "OrderPanel.listingPriceMissing": "¡Este anuncio no tiene precio!",
   "OrderPanel.listingPriceVariantsAreInvalid": "El precio de este anuncio no ha sido configurado correctamente. Por favor, contacta al equipo de soporte.",
+  "OrderPanel.offerSaving": "Ahorra {percent}%",
   "OrderPanel.ownListing": "Este es tu propio anuncio.",
   "OrderPanel.perUnit": "{unitType, select, day {por día} night {por noche} hour {por hora} other {}}",
   "OrderPanel.price": "{priceValue} {pricePerUnit}",
