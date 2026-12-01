@@ -16,8 +16,9 @@
   /* fill */
   background-color: var(--colorWhite);
 
-  /* shadows */
-  box-shadow: var(--boxShadowLight);
+  /* QuickVenue: hairline instead of a shadow */
+  box-shadow: none;
+  border-bottom: 1px solid #ece5f3;
 
   @media (--viewportLarge) {
     padding: 0 24px 0 0;
@@ -30,8 +31,8 @@
   transition: var(--transitionStyleButton);
 }
 .logoLink:hover {
-  border-bottom: 4px solid var(--marketplaceColor);
-  border-radius: 0;
+  border-bottom: 0;
+  opacity: 0.85;
 }
 
 /* Search */

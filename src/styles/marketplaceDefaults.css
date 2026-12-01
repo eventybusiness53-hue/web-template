@@ -512,8 +512,8 @@ select {
   background-color: #fff;
 
   /* Borders */
-  border-radius: 6px;
-  border: 1px solid #d8dce6;
+  border-radius: 12px;
+  border: 1.5px solid var(--colorLavenderBorder);
   outline: none;
 
   /* Transition */
@@ -542,13 +542,13 @@ select {
 }
 /* Effects */
 select:hover {
-  border: 1px solid #b8bfd1;
+  border: 1.5px solid #c9bde0;
   transition: all ease-in-out 100ms;
 }
 select:focus {
   background-color: #fff;
-  border-color: #80bdff;
-  box-shadow: 0 0 0 0.2rem rgb(0 123 255 / 25%);
+  border-color: var(--marketplaceColor);
+  box-shadow: 0 0 0 3px rgb(51 9 173 / 18%);
   transition: all ease-in-out 100ms;
 }
 select:disabled {
@@ -573,8 +573,8 @@ textarea {
   background-color: #fff;
 
   /* Borders */
-  border-radius: 6px;
-  border: 1px solid #d8dce6;
+  border-radius: 12px;
+  border: 1.5px solid var(--colorLavenderBorder);
   outline: none;
 
   /* Transition */
@@ -593,14 +593,14 @@ textarea {
 /* Effects */
 input:hover,
 textarea:hover {
-  border: 1px solid #b8bfd1;
+  border: 1.5px solid #c9bde0;
   transition: all ease-in-out 100ms;
 }
 input:focus,
 textarea:focus {
   background-color: #fff;
-  border-color: #80bdff;
-  box-shadow: 0 0 0 0.2rem rgb(0 123 255 / 25%);
+  border-color: var(--marketplaceColor);
+  box-shadow: 0 0 0 3px rgb(51 9 173 / 18%);
   transition: all ease-in-out 100ms;
 }
 input:disabled,
@@ -932,8 +932,8 @@ textarea {
   background-color: #fff;
 
   /* Borders */
-  border-radius: 6px;
-  border: 1px solid #d8dce6;
+  border-radius: 12px;
+  border: 1.5px solid var(--colorLavenderBorder);
   outline: none;
 
   /* Transition */
@@ -951,13 +951,13 @@ textarea {
 }
 /* Effects */
 .marketplaceInputStyles:hover {
-  border: 1px solid #b8bfd1;
+  border: 1.5px solid #c9bde0;
   transition: all ease-in-out 100ms;
 }
 .marketplaceInputStyles:focus {
   background-color: #fff;
-  border-color: #80bdff;
-  box-shadow: 0 0 0 0.2rem rgb(0 123 255 / 25%);
+  border-color: var(--marketplaceColor);
+  box-shadow: 0 0 0 3px rgb(51 9 173 / 18%);
   transition: all ease-in-out 100ms;
 }
 .marketplaceInputStyles:disabled {

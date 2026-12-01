@@ -22,8 +22,12 @@
   }
 
   @media (--viewportLarge) {
-    padding: 0;
-    background-color: transparent;
+    /* QuickVenue: the desktop enquiry panel is a card */
+    padding: 28px;
+    background-color: var(--colorWhite);
+    border: 1px solid #ece5f3;
+    border-radius: var(--borderRadiusLarge);
+    box-shadow: 0 30px 60px -40px rgba(30, 21, 48, 0.45);
     margin-top: 0;
     margin-bottom: 0;
   }
@@ -126,7 +130,9 @@
 
 .orderTitle {
   /* Font */
-  color: var(--colorGrey700);
+  font-family: var(--fontFamilyDisplay);
+  font-weight: var(--fontWeightRegular);
+  color: var(--colorInk);
 
   margin-top: 0;
   margin-bottom: 2px;
