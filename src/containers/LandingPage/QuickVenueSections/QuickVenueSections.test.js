@@ -12,6 +12,7 @@ describe('withQuickVenueSections', () => {
     const result = withQuickVenueSections(data);
     expect(result.sections.map(s => s.sectionType)).toEqual([
       'quickvenueHero',
+      'quickvenueUpcomingOffers',
       'quickvenueOccasions',
       'listings',
       'quickvenueHowItWorks',
@@ -29,7 +30,13 @@ describe('withQuickVenueSections', () => {
       ],
     };
     const types = withQuickVenueSections(data).sections.map(s => s.sectionType);
-    expect(types).toEqual(['quickvenueHero', 'quickvenueOccasions', 'columns', 'features']);
+    expect(types).toEqual([
+      'quickvenueHero',
+      'quickvenueUpcomingOffers',
+      'quickvenueOccasions',
+      'columns',
+      'features',
+    ]);
   });
 
   it('leaves missing page data untouched', () => {

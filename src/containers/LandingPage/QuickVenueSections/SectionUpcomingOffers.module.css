@@ -1,0 +1,141 @@
+@import '../../../styles/customMediaQueries.css';
+
+.root {
+  padding: 48px 0 24px;
+  background: var(--colorIvory);
+
+  @media (--viewportMedium) {
+    padding: 72px 0 32px;
+  }
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 24px;
+
+  @media (--viewportMedium) {
+    padding: 0 32px;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--colorOfferInk);
+}
+
+/* A small live dot: offers are time-limited */
+.pulse {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--colorOffer);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--colorOffer);
+    opacity: 0;
+    animation: pulse 2s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fontFamilyDisplay);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 600;
+  color: var(--colorInk);
+
+  @media (--viewportMedium) {
+    font-size: 40px;
+    line-height: 46px;
+  }
+}
+
+.seeAll {
+  flex-shrink: 0;
+  font-weight: var(--fontWeightSemiBold);
+  white-space: nowrap;
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 4px 24px 24px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 24px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+
+  @media (--viewportMedium) {
+    grid-auto-columns: 300px;
+    gap: 20px;
+    padding: 4px 32px 28px;
+    scroll-padding: 0 32px;
+  }
+}
+
+.item {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+
+.countdown {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--colorInk);
+  color: var(--colorWhite);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--fontWeightBold);
+}
+
+.soon {
+  background: var(--colorOffer);
+  color: var(--colorInk);
+}

@@ -12,6 +12,8 @@ import occasionWedding from '../../../assets/quickvenue/occasion-wedding.jpg';
 import occasionCelebration from '../../../assets/quickvenue/occasion-celebration.jpg';
 import occasionCorporate from '../../../assets/quickvenue/occasion-corporate.jpg';
 
+import SectionUpcomingOffers from './SectionUpcomingOffers';
+
 import css from './QuickVenueSections.module.css';
 
 /**
@@ -270,6 +272,7 @@ export const SectionQuickVenueVenueOwners = props => {
 
 export const quickVenueSectionComponents = {
   quickvenueHero: { component: SectionQuickVenueHero },
+  quickvenueUpcomingOffers: { component: SectionUpcomingOffers },
   quickvenueOccasions: { component: SectionQuickVenueOccasions },
   quickvenueHowItWorks: { component: SectionQuickVenueHowItWorks },
   quickvenueVenueOwners: { component: SectionQuickVenueVenueOwners },
@@ -295,6 +298,9 @@ export const withQuickVenueSections = pageData => {
     sectionType: 'quickvenueHero',
     sectionId: consoleHero?.sectionId || 'hero',
   };
+  const upcoming = hasId('upcoming-offers')
+    ? []
+    : [{ sectionType: 'quickvenueUpcomingOffers', sectionId: 'upcoming-offers' }];
   const occasions = hasId('occasions')
     ? []
     : [{ sectionType: 'quickvenueOccasions', sectionId: 'occasions' }];
@@ -307,6 +313,14 @@ export const withQuickVenueSections = pageData => {
 
   return {
     ...pageData,
-    sections: [hero, ...occasions, ...rest.slice(0, 1), ...how, ...rest.slice(1), ...owners],
+    sections: [
+      hero,
+      ...upcoming,
+      ...occasions,
+      ...rest.slice(0, 1),
+      ...how,
+      ...rest.slice(1),
+      ...owners,
+    ],
   };
 };
