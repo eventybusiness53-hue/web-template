@@ -4,6 +4,7 @@ import classNames from 'classnames';
 
 import { FormattedMessage } from '../../util/reactIntl';
 import { parse } from '../../util/urlHelpers';
+import { withoutExpiredOffers } from '../../util/offers';
 import { makeGetListingsByIdSelector } from '../../ducks/marketplaceData.duck';
 import { manageDisableScrolling, isScrollingDisabled } from '../../ducks/ui.duck';
 
@@ -195,6 +196,7 @@ export class SearchPageComponent extends Component {
       <NoSearchResultsMaybe
         listingsAreLoaded={listingsAreLoaded}
         totalItems={totalItems}
+        visibleItems={withoutExpiredOffers(listings).length}
         location={location}
         resetAll={this.resetAll}
         showCreateListingsLink={showCreateListingsLink}

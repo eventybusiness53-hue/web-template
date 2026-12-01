@@ -14,6 +14,7 @@ import { loadData as MakeOfferPageLoader } from './MakeOfferPage/MakeOfferPage.d
 import { loadData as ManageListingsPageLoader } from './ManageListingsPage/ManageListingsPage.duck';
 import { loadData as VenueDashboardPageLoader } from './VenueDashboardPage/VenueDashboardPage.duck';
 import { loadData as VenueInsightsPageLoader } from './VenueInsightsPage/VenueInsightsPage.duck';
+import { loadData as SavedListingsPageLoader } from './SavedListingsPage/SavedListingsPage.duck';
 import { loadData as VenueCalendarPageLoader } from './VenueCalendarPage/VenueCalendarPage.duck';
 import { loadData as PaymentMethodsPageLoader } from './PaymentMethodsPage/PaymentMethodsPage.duck';
 import { loadData as PrivacyPolicyPageLoader } from './PrivacyPolicyPage/PrivacyPolicyPage.duck';
@@ -67,6 +68,9 @@ const getPageDataLoadingAPI = () => {
     },
     VenueInsightsPage: {
       loadData: VenueInsightsPageLoader,
+    },
+    SavedListingsPage: {
+      loadData: SavedListingsPageLoader,
     },
     VenueCalendarPage: {
       loadData: VenueCalendarPageLoader,

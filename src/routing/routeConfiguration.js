@@ -26,6 +26,7 @@ const ListingPageCarousel = loadable(() => import(/* webpackChunkName: "ListingP
 const ManageListingsPage = loadable(() => import(/* webpackChunkName: "ManageListingsPage" */ '../containers/ManageListingsPage/ManageListingsPage'));
 const VenueDashboardPage = loadable(() => import(/* webpackChunkName: "VenueDashboardPage" */ '../containers/VenueDashboardPage/VenueDashboardPage'));
 const VenueInsightsPage = loadable(() => import(/* webpackChunkName: "VenueInsightsPage" */ '../containers/VenueInsightsPage/VenueInsightsPage'));
+const SavedListingsPage = loadable(() => import(/* webpackChunkName: "SavedListingsPage" */ '../containers/SavedListingsPage/SavedListingsPage'));
 const VenueCalendarPage = loadable(() => import(/* webpackChunkName: "VenueCalendarPage" */ '../containers/VenueCalendarPage/VenueCalendarPage'));
 const ManageAccountPage = loadable(() => import(/* webpackChunkName: "ManageAccountPage" */ '../containers/ManageAccountPage/ManageAccountPage'));
 const PasswordChangePage = loadable(() => import(/* webpackChunkName: "PasswordChangePage" */ '../containers/PasswordChangePage/PasswordChangePage'));
@@ -174,6 +175,14 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
       prioritizeLibraryLoading: {
         map: true,
       },
+    },
+    {
+      path: '/saved',
+      name: 'SavedListingsPage',
+      auth: true,
+      authPage: 'LoginPage',
+      component: SavedListingsPage,
+      loadData: pageDataLoadingAPI.SavedListingsPage.loadData,
     },
     {
       path: '/venue',

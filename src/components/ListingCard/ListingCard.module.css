@@ -168,3 +168,19 @@
   font-weight: var(--fontWeightRegular);
   text-decoration: line-through;
 }
+
+/* QuickVenue: card with an action button (save) over the photo */
+.withAction {
+  position: relative;
+}
+
+.actionSlot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
+.savingBadgeShifted {
+  right: 60px;
+}

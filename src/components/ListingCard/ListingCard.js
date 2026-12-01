@@ -112,6 +112,7 @@ export const ListingCard = props => {
     setActiveListing,
     showAuthorInfo = true,
     lazyLoadImage = true,
+    actionSlot,
   } = props;
 
   const translations = getListingCardTranslations(listing, config, intl);
@@ -125,7 +126,11 @@ export const ListingCard = props => {
     authorName,
   } = translations;
 
-  const classes = classNames(rootClassName || css.root, className);
+  // With an action (e.g. a save button) the card sits in a wrapper, so the button is not
+  // nested inside the card's link
+  const classes = actionSlot
+    ? classNames(rootClassName || css.root)
+    : classNames(rootClassName || css.root, className);
   const { offerDate, standardPrice, savingPercent } = getOfferDetails(listing);
   const currency = listing?.attributes?.price?.currency || 'AUD';
 
@@ -153,7 +158,7 @@ export const ListingCard = props => {
       }
     : null;
 
-  return (
+  const card = (
     <NamedLink
       className={classes}
       name="ListingPage"
@@ -184,7 +189,11 @@ export const ListingCard = props => {
           />
         )}
         {offerDate ? <span className={css.offerDate}>{offerDate}</span> : null}
-        {savingPercent ? <span className={css.savingBadge}>Save {savingPercent}%</span> : null}
+        {savingPercent ? (
+          <span className={classNames(css.savingBadge, { [css.savingBadgeShifted]: !!actionSlot })}>
+            Save {savingPercent}%
+          </span>
+        ) : null}
       </div>
       <div className={css.info}>
         {showPrice ? (
@@ -211,6 +220,15 @@ export const ListingCard = props => {
         </div>
       </div>
     </NamedLink>
+  );
+
+  return actionSlot ? (
+    <div className={classNames(css.withAction, className)}>
+      {card}
+      <div className={css.actionSlot}>{actionSlot}</div>
+    </div>
+  ) : (
+    card
   );
 };
 

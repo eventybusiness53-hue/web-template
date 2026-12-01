@@ -1,0 +1,69 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  cursor: pointer;
+  transition: var(--transitionStyleButton);
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+}
+
+/* round button over a card photo */
+.overlay {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 6px 16px -8px rgba(30, 21, 48, 0.5);
+
+  &:hover {
+    transform: scale(1.06);
+  }
+}
+
+/* pill with a label, e.g. next to a venue title */
+.inline {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--colorLavenderBorder);
+  border-radius: 999px;
+  background: var(--colorWhite);
+  color: var(--colorInk);
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+
+  &:hover {
+    border-color: var(--colorMagenta);
+    color: var(--colorInk);
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+.heartOutline {
+  fill: none;
+  stroke: var(--colorInk);
+  stroke-width: 2;
+}
+
+.heartFilled {
+  fill: var(--colorMagenta);
+  stroke: var(--colorMagenta);
+  stroke-width: 2;
+}
+
+.text {
+  line-height: 1;
+}

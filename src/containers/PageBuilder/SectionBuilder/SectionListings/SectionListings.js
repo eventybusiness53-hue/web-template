@@ -14,6 +14,7 @@ import { ListingCard, IconSpinner, ErrorMessage, NamedLink } from '../../../../c
 import Field, { hasDataInFields } from '../../Field';
 
 import SectionContainer from '../SectionContainer';
+import SaveListingButton from '../../../SaveListingButton/SaveListingButton';
 
 import css from './SectionListings.module.css';
 
@@ -201,6 +202,12 @@ const ListingCarouselComponent = props => {
             darkMode={darkMode}
             renderSizes={getResponsiveImageSizes(numColumns)}
             lazyLoadImage={!isInsideContainer}
+            actionSlot={
+              <SaveListingButton
+                listingId={listing.id.uuid}
+                listingTitle={listing.attributes?.title}
+              />
+            }
           />
         </li>
       ))}

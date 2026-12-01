@@ -6,6 +6,8 @@ import { withoutExpiredOffers } from '../../../util/offers';
 
 import { ListingCard, PaginationLinks } from '../../../components';
 
+import SaveListingButton from '../../SaveListingButton/SaveListingButton';
+
 import css from './SearchResultsPanel.module.css';
 
 /**
@@ -85,6 +87,9 @@ const SearchResultsPanel = props => {
               listing={l}
               renderSizes={cardRenderSizes(isMapVariant)}
               setActiveListing={setActiveListing}
+              actionSlot={
+                <SaveListingButton listingId={l.id.uuid} listingTitle={l.attributes?.title} />
+              }
             />
           </li>
         ))}

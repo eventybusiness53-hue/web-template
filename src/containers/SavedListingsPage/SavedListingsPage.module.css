@@ -1,0 +1,120 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+  box-sizing: border-box;
+
+  @media (--viewportMedium) {
+    padding: 40px 32px 96px;
+  }
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0;
+  padding: 0;
+  font-size: 32px;
+  line-height: 1.1;
+
+  @media (--viewportMedium) {
+    font-size: 40px;
+  }
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 15px;
+  color: var(--colorInkMuted);
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.error {
+  margin: 0 0 16px;
+  padding: 0;
+  color: var(--colorFail);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewportMedium) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (--viewportLarge) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ended {
+  margin: 8px 0 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--colorInkMuted);
+}
+
+.unavailable {
+  margin: 24px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--colorInkMuted);
+}
+
+.empty {
+  max-width: 520px;
+  padding: 32px;
+  background: var(--colorWhite);
+  border: 1px solid #ece5f3;
+  border-radius: var(--borderRadiusLarge);
+}
+
+.emptyTitle {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fontFamilyDisplay);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--colorInk);
+}
+
+.emptyText {
+  margin: 8px 0 20px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--colorInkMuted);
+}
+
+.emptyButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--marketplaceColor);
+  color: var(--colorWhite);
+  font-weight: var(--fontWeightSemiBold);
+
+  &:hover {
+    background: var(--marketplaceColorLight);
+    color: var(--colorWhite);
+    text-decoration: none;
+  }
+}

@@ -1,42 +1,92 @@
 @import '../../../styles/customMediaQueries.css';
 
 .noSearchResults {
-  composes: h4 from global;
+  margin: 16px 0 24px;
+  padding: 24px;
+  background: var(--colorWhite);
+  border: 1px solid #ece5f3;
+  border-radius: var(--borderRadiusLarge);
+}
 
-  /* Reserves 48px of vertical space */
-  line-height: 24px;
-  margin-top: 18px;
-  margin-bottom: 18px;
+.title {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fontFamilyDisplay);
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--colorInk);
+}
 
-  @media (--viewportMedium) {
-    margin-top: 8px;
-    margin-bottom: 8px;
+.text {
+  margin: 8px 0 16px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--colorInkMuted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primaryButton {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--marketplaceColor);
+  color: var(--colorWhite);
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+  cursor: pointer;
+
+  &:hover,
+  &:focus {
+    background: var(--marketplaceColorLight);
   }
 }
 
-.createListingLink,
-.resetAllFiltersButton {
-  composes: h5 from global;
-  font-weight: var(--fontWeightMedium);
-  color: var(--marketplaceColor);
+.browseLabel {
+  margin: 20px 0 8px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--colorInk);
+}
 
-  /* Layout */
-  display: inline;
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin: 0;
   padding: 0;
+  list-style: none;
+}
 
-  /* Override button styles */
-  outline: none;
-  text-align: left;
-  border: none;
-  cursor: pointer;
+.chip {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--colorLavender);
+  color: var(--colorInk);
+  font-size: 14px;
 
-  &:focus,
   &:hover {
-    color: var(--colorGrey700);
+    background: var(--colorLavenderBorder);
+    text-decoration: none;
   }
+}
 
-  @media (--viewportMedium) {
-    padding: 3px 0 5px 0;
-  }
+.venueLine {
+  margin: 20px 0 0;
+  padding: 0;
+  font-size: 14px;
+  color: var(--colorInkMuted);
+}
+
+.createListingLink {
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--marketplaceColor);
 }

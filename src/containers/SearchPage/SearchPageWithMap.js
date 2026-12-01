@@ -300,6 +300,7 @@ export class SearchPageComponent extends Component {
       <NoSearchResultsMaybe
         listingsAreLoaded={listingsAreLoaded}
         totalItems={totalItems}
+        visibleItems={withoutExpiredOffers(listings).length}
         location={location}
         resetAll={this.resetAll}
         showCreateListingsLink={showCreateListingsLink}

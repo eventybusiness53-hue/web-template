@@ -29,6 +29,7 @@ import {
 import TopbarContainer from '../TopbarContainer/TopbarContainer';
 import FooterContainer from '../FooterContainer/FooterContainer';
 import NotFoundPage from '../NotFoundPage/NotFoundPage';
+import SaveListingButton from '../SaveListingButton/SaveListingButton';
 
 import {
   sendInquiry,
@@ -298,6 +299,15 @@ export const ListingPageComponent = props => {
                 </H3>
               )}
             </div>
+            {currentListing?.id?.uuid ? (
+              <div className={css.saveRow}>
+                <SaveListingButton
+                  listingId={currentListing.id.uuid}
+                  listingTitle={currentListing.attributes?.title}
+                  variant="inline"
+                />
+              </div>
+            ) : null}
             <SectionOfferMaybe listing={currentListing} />
             {showDescription && <SectionText text={description} showAsIngress />}
 
