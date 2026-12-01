@@ -162,6 +162,14 @@ const TopbarMobileMenu = props => {
     </li>
   ) : null;
 
+  const venueDashboardLinkMaybe = showCreateListingsLink ? (
+    <li className={classNames(css.navigationLink, currentPageClass('VenueDashboardPage'))}>
+      <NamedLink name="VenueDashboardPage">
+        <FormattedMessage id="TopbarMobileMenu.venueDashboardLink" />
+      </NamedLink>
+    </li>
+  ) : null;
+
   const venueCalendarLinkMaybe = showCreateListingsLink ? (
     <li className={classNames(css.navigationLink, currentPageClass('VenueCalendarPage'))}>
       <NamedLink name="VenueCalendarPage">
@@ -189,6 +197,7 @@ const TopbarMobileMenu = props => {
             </NamedLink>
           </li>
           {manageListingsLinkMaybe}
+          {venueDashboardLinkMaybe}
           {venueCalendarLinkMaybe}
           <li className={classNames(css.navigationLink, currentPageClass('ProfileSettingsPage'))}>
             <NamedLink name="ProfileSettingsPage">

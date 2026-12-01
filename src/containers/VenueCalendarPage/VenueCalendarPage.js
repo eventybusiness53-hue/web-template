@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
@@ -8,12 +8,13 @@ import { useRouteConfiguration } from '../../context/routeConfigurationContext';
 import { FormattedMessage, useIntl } from '../../util/reactIntl';
 import { formatMoney } from '../../util/currency';
 import { createResourceLocatorString } from '../../util/routes';
-import { createSlug, LISTING_PAGE_PARAM_TYPE_DRAFT } from '../../util/urlHelpers';
+import { createSlug, LISTING_PAGE_PARAM_TYPE_DRAFT, parse } from '../../util/urlHelpers';
 import {
   formatOfferDate,
   formatWholeDollars,
   getOfferDetails,
   parseIsoDate,
+  toIsoDate,
 } from '../../util/offers';
 import { isScrollingDisabled } from '../../ducks/ui.duck';
 
@@ -177,11 +178,22 @@ export const VenueCalendarPageComponent = props => {
   const config = useConfiguration();
   const routes = useRouteConfiguration();
   const history = useHistory();
+  const location = useLocation();
+
+  // ?date=YYYY-MM-DD opens the calendar on that date (used by the venue dashboard)
+  const linkedDate = parseIsoDate(parse(location?.search || '').date);
+  const linkedIso = linkedDate
+    ? toIsoDate(linkedDate.year, linkedDate.month, linkedDate.day)
+    : null;
 
   const todayIso = localTodayIso();
   const today = parseIsoDate(todayIso);
-  const [visibleMonth, setVisibleMonth] = useState({ year: today.year, month: today.month });
-  const [selectedIso, setSelectedIso] = useState(null);
+  const startMonth = linkedDate || today;
+  const [visibleMonth, setVisibleMonth] = useState({
+    year: startMonth.year,
+    month: startMonth.month,
+  });
+  const [selectedIso, setSelectedIso] = useState(linkedIso);
 
   const { byDate, undated } = groupListingsByOfferDate(listings);
   const cells = buildMonthCells(visibleMonth.year, visibleMonth.month, byDate, todayIso);

@@ -63,4 +63,19 @@ describe('VenueCalendarPage', () => {
     expect(screen.getByText('VenueCalendarPage.undatedTitle')).toBeInTheDocument();
     expect(screen.getByText('Garden Room profile')).toBeInTheDocument();
   });
+
+  it('opens on a date linked with ?date=', () => {
+    const offer = createOwnListing('offer-2', {
+      title: 'Studio Thirty',
+      state: 'closed',
+      price: new Money(5000, 'USD'),
+      publicData: { offer_date: '2031-07-04' },
+    });
+    render(<VenueCalendarPageComponent {...props([offer])} />, {
+      initialEntries: ['/venue/calendar?date=2031-07-04'],
+    });
+    expect(screen.getByText('July 2031')).toBeInTheDocument();
+    expect(screen.getByText('VenueCalendarPage.status.paused')).toBeInTheDocument();
+    expect(screen.getByText('VenueCalendarPage.reopen')).toBeInTheDocument();
+  });
 });

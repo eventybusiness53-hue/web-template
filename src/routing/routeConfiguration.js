@@ -24,6 +24,7 @@ const LandingPage = loadable(() => import(/* webpackChunkName: "LandingPage" */ 
 const ListingPageCoverPhoto = loadable(() => import(/* webpackChunkName: "ListingPageCoverPhoto" */ /* webpackPrefetch: true */ '../containers/ListingPage/ListingPageCoverPhoto'));
 const ListingPageCarousel = loadable(() => import(/* webpackChunkName: "ListingPageCarousel" */ /* webpackPrefetch: true */ '../containers/ListingPage/ListingPageCarousel'));
 const ManageListingsPage = loadable(() => import(/* webpackChunkName: "ManageListingsPage" */ '../containers/ManageListingsPage/ManageListingsPage'));
+const VenueDashboardPage = loadable(() => import(/* webpackChunkName: "VenueDashboardPage" */ '../containers/VenueDashboardPage/VenueDashboardPage'));
 const VenueCalendarPage = loadable(() => import(/* webpackChunkName: "VenueCalendarPage" */ '../containers/VenueCalendarPage/VenueCalendarPage'));
 const ManageAccountPage = loadable(() => import(/* webpackChunkName: "ManageAccountPage" */ '../containers/ManageAccountPage/ManageAccountPage'));
 const PasswordChangePage = loadable(() => import(/* webpackChunkName: "PasswordChangePage" */ '../containers/PasswordChangePage/PasswordChangePage'));
@@ -172,6 +173,14 @@ const routeConfiguration = (layoutConfig, accessControlConfig) => {
       prioritizeLibraryLoading: {
         map: true,
       },
+    },
+    {
+      path: '/venue',
+      name: 'VenueDashboardPage',
+      auth: true,
+      authPage: 'LoginPage',
+      component: VenueDashboardPage,
+      loadData: pageDataLoadingAPI.VenueDashboardPage.loadData,
     },
     {
       path: '/venue/calendar',

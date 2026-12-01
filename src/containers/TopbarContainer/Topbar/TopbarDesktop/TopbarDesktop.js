@@ -87,6 +87,17 @@ const ProfileMenu = ({ currentPage, currentUser, onLogout, showManageListingsLin
           </MenuItem>
         ) : null}
         {showManageListingsLink ? (
+          <MenuItem key="VenueDashboardPage">
+            <NamedLink
+              className={classNames(css.menuLink, currentPageClass('VenueDashboardPage'))}
+              name="VenueDashboardPage"
+            >
+              <span className={css.menuItemBorder} />
+              <FormattedMessage id="TopbarDesktop.venueDashboardLink" />
+            </NamedLink>
+          </MenuItem>
+        ) : null}
+        {showManageListingsLink ? (
           <MenuItem key="VenueCalendarPage">
             <NamedLink
               className={classNames(css.menuLink, currentPageClass('VenueCalendarPage'))}
