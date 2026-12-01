@@ -4,6 +4,12 @@ import { updatedEntities, denormalisedEntities } from '../../util/data';
 import { storableError } from '../../util/errors';
 import { getSupportedProcessesInfo } from '../../transactions/transaction';
 import { addMarketplaceEntities } from '../../ducks/marketplaceData.duck';
+import {
+  REPLY_SAMPLE_TRANSACTIONS,
+  REPLY_TIME_KEY,
+  firstReplyHours,
+  medianReplyHours,
+} from '../../util/replyTime';
 
 // Enough recent enquiries to find the ones waiting for a reply
 const RECENT_ENQUIRIES = 25;
@@ -97,6 +103,60 @@ export const closePastOffers = createAsyncThunk(
     } catch (e) {
       return rejectWithValue(storableError(e));
     }
+  }
+);
+
+/**
+ * Measure how quickly this venue replies to new enquiries (median over its most recent
+ * ones) and save it to the venue's public profile, so guests see "Usually replies within …".
+ * Runs quietly in the background: failures never affect the dashboard.
+ */
+export const refreshReplyTime = createAsyncThunk(
+  'app/VenueDashboardPage/refreshReplyTime',
+  async (_, { extra: sdk, getState }) => {
+    const currentUser = getState().user?.currentUser;
+    const providerId = currentUser?.id?.uuid;
+    if (!providerId) return null;
+
+    const txResponse = await sdk.transactions.query({
+      only: 'sale',
+      processNames: getSupportedProcessesInfo().map(p => p.name),
+      'fields.transaction': ['transitions'],
+      perPage: REPLY_SAMPLE_TRANSACTIONS,
+    });
+    const transactions = txResponse.data.data;
+
+    const samples = [];
+    for (const tx of transactions) {
+      // Sequential on purpose: a handful of small requests, kept well under rate limits
+      // eslint-disable-next-line no-await-in-loop
+      const msgResponse = await sdk.messages.query({
+        transaction_id: tx.id,
+        include: ['sender'],
+        'fields.message': ['createdAt'],
+        perPage: 100,
+      });
+      const messages = msgResponse.data.data.map(m => ({
+        createdAt: m.attributes.createdAt,
+        senderId: m.relationships?.sender?.data?.id?.uuid,
+      }));
+      const hours = firstReplyHours({
+        transitions: tx.attributes.transitions || [],
+        messages,
+        providerId,
+      });
+      if (hours != null) samples.push(hours);
+    }
+
+    const hours = medianReplyHours(samples);
+    if (hours == null) return null;
+
+    const saved = currentUser.attributes?.profile?.publicData?.[REPLY_TIME_KEY];
+    if (saved?.hours === hours && saved?.samples === samples.length) return saved;
+
+    const replyTime = { hours, samples: samples.length, measuredAt: new Date().toISOString() };
+    await sdk.currentUser.updateProfile({ publicData: { [REPLY_TIME_KEY]: replyTime } });
+    return replyTime;
   }
 );
 

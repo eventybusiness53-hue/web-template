@@ -839,6 +839,13 @@
 /* QuickVenue: save (heart) button above the date offer */
 .saveRow {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 12px;
+
+  & > p:first-child {
+    margin-right: auto;
+  }
+
   margin: 0 0 16px;
 }

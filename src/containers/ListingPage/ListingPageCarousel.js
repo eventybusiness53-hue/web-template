@@ -54,6 +54,7 @@ import SectionReviews from './SectionReviews';
 import SectionAuthorMaybe from './SectionAuthorMaybe';
 import SectionMapMaybe from './SectionMapMaybe';
 import SectionOfferMaybe from './SectionOfferMaybe';
+import ReplyTimeBadge from './ReplyTimeBadge';
 import SectionGallery from './SectionGallery';
 import CustomListingFields from './CustomListingFields';
 import ListingPageAccessWrapper from './ListingPageAccessWrapper';
@@ -277,6 +278,7 @@ export const ListingPageComponent = props => {
             </div>
             {currentListing?.id?.uuid ? (
               <div className={css.saveRow}>
+                <ReplyTimeBadge author={currentListing.author} />
                 <SaveListingButton
                   listingId={currentListing.id.uuid}
                   listingTitle={currentListing.attributes?.title}

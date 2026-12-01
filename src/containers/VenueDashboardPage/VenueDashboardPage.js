@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 
@@ -7,6 +7,7 @@ import { formatMoney } from '../../util/currency';
 import { createSlug } from '../../util/urlHelpers';
 import { formatOfferDate, getOfferDetails } from '../../util/offers';
 import { waitingTime } from '../../util/enquiries';
+import { getReplyTime, replyTimeBucket } from '../../util/replyTime';
 import { TX_TRANSITION_ACTOR_PROVIDER } from '../../transactions/transaction';
 import { getMarketplaceEntities } from '../../ducks/marketplaceData.duck';
 import { isScrollingDisabled } from '../../ducks/ui.duck';
@@ -27,7 +28,11 @@ import { getStateData } from '../InboxPage/InboxPage.stateData';
 import { localTodayIso } from '../VenueCalendarPage/VenueCalendarPage.helpers';
 
 import { summariseDashboard, QUIET_DATE_WINDOW_DAYS } from './VenueDashboardPage.helpers';
-import { closePastOffers, getDashboardListings } from './VenueDashboardPage.duck';
+import {
+  closePastOffers,
+  getDashboardListings,
+  refreshReplyTime,
+} from './VenueDashboardPage.duck';
 
 import css from './VenueDashboardPage.module.css';
 
@@ -66,8 +71,27 @@ export const VenueDashboardPageComponent = props => {
     closeInProgress,
     closeError,
     onClosePastOffers,
+    onRefreshReplyTime,
   } = props;
   const intl = useIntl();
+
+  // Measure reply time in the background once the signed-in venue is known
+  const currentUserId = currentUser?.id?.uuid;
+  const [measuredReply, setMeasuredReply] = useState(null);
+  useEffect(() => {
+    if (!currentUserId || !onRefreshReplyTime) return;
+    let active = true;
+    Promise.resolve(onRefreshReplyTime())
+      .then(action => {
+        if (active && action?.payload?.hours != null) setMeasuredReply(action.payload);
+      })
+      .catch(() => null);
+    return () => {
+      active = false;
+    };
+  }, [currentUserId]);
+  const replyTime = measuredReply || getReplyTime(currentUser);
+  const replyBucket = replyTime ? replyTimeBucket(replyTime.hours) : null;
 
   const todayIso = localTodayIso();
   const enquiries = transactions
@@ -186,6 +210,23 @@ export const VenueDashboardPageComponent = props => {
                   ? { date: formatOfferDate(nextOffer.attributes.publicData.offer_date) }
                   : undefined
               }
+            />
+            <Stat
+              labelId="VenueDashboardPage.statReplyTime"
+              value={
+                replyBucket ? (
+                  <FormattedMessage
+                    id="VenueDashboardPage.statReplyValue"
+                    values={{ bucket: replyBucket }}
+                  />
+                ) : (
+                  '–'
+                )
+              }
+              noteId={
+                replyTime ? 'VenueDashboardPage.statReplyNote' : 'VenueDashboardPage.statReplyEmpty'
+              }
+              noteValues={replyTime ? { count: replyTime.samples } : undefined}
             />
             <Stat
               labelId="VenueDashboardPage.statQuietDates"
@@ -393,6 +434,7 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = dispatch => ({
   onClosePastOffers: ids => dispatch(closePastOffers(ids)),
+  onRefreshReplyTime: () => dispatch(refreshReplyTime()),
 });
 
 const VenueDashboardPage = connect(
