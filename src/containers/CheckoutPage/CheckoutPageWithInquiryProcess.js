@@ -16,10 +16,12 @@ import {
   getPropsForCustomTransactionFieldInputs,
   pickTransactionFieldsData,
 } from '../../util/fieldHelpers.js';
+import { composeEnquiryMessage, pickEnquiryDetails } from '../../util/enquiries';
 import { getProcess } from '../../transactions/transaction';
 
 // Import shared components
 import {
+  FieldSelect,
   FieldTextInput,
   Form,
   ErrorMessage,
@@ -55,9 +57,40 @@ const handleSubmit = (submitting, setSubmitting, props) => values => {
     onInquiryWithoutPayment,
     onSubmitCallback,
     transactionFieldConfigs = [],
+    intl,
   } = props;
 
-  const { inquiryMessage } = values;
+  // QuickVenue: guests, budget and date flexibility are saved with the enquiry and
+  // summarised at the top of the message so the venue sees them in the conversation.
+  const enquiryDetails = pickEnquiryDetails(values);
+  const currency = config?.currency || 'AUD';
+  const summaryParts = [
+    enquiryDetails.guests
+      ? intl.formatMessage(
+          { id: 'CheckoutPageWithInquiryProcess.summaryGuests' },
+          { guests: enquiryDetails.guests }
+        )
+      : null,
+    enquiryDetails.budget
+      ? intl.formatMessage(
+          { id: 'CheckoutPageWithInquiryProcess.summaryBudget' },
+          {
+            budget: intl.formatNumber(enquiryDetails.budget, {
+              style: 'currency',
+              currency,
+              maximumFractionDigits: 0,
+            }),
+          }
+        )
+      : null,
+    enquiryDetails.dateFlexible != null
+      ? intl.formatMessage(
+          { id: 'CheckoutPageWithInquiryProcess.summaryFlexible' },
+          { flexible: enquiryDetails.dateFlexible ? 'yes' : 'no' }
+        )
+      : null,
+  ].filter(Boolean);
+  const inquiryMessage = composeEnquiryMessage(summaryParts.join(' · '), values.inquiryMessage);
 
   const { listingType, transactionProcessAlias, unitType } =
     pageData?.listing?.attributes?.publicData || {};
@@ -71,6 +104,7 @@ const handleSubmit = (submitting, setSubmitting, props) => values => {
     listingId: pageData?.listing?.id,
     protectedData: {
       inquiryMessage,
+      ...(Object.keys(enquiryDetails).length > 0 ? { quickvenueEnquiry: enquiryDetails } : {}),
       ...getTransactionTypeData(listingType, unitType, config),
       ...pickTransactionFieldsData(values, 'protected', true, transactionFieldConfigs),
     },
@@ -213,6 +247,68 @@ export const CheckoutPageWithInquiryProcess = props => {
                         ))}
                       </div>
                     ) : null}
+                    <div className={css.enquiryDetails}>
+                      <FieldTextInput
+                        id={formId ? `${formId}.guests` : 'guests'}
+                        name="guests"
+                        type="number"
+                        min="1"
+                        step="1"
+                        inputMode="numeric"
+                        label={intl.formatMessage({
+                          id: 'CheckoutPageWithInquiryProcess.guestsLabel',
+                        })}
+                        placeholder="80"
+                        validate={validators.composeValidators(
+                          validators.required(
+                            intl.formatMessage({
+                              id: 'CheckoutPageWithInquiryProcess.guestsRequired',
+                            })
+                          ),
+                          validators.numberAtLeast(
+                            intl.formatMessage({
+                              id: 'CheckoutPageWithInquiryProcess.guestsRequired',
+                            }),
+                            1
+                          )
+                        )}
+                      />
+                      <FieldTextInput
+                        id={formId ? `${formId}.budget` : 'budget'}
+                        name="budget"
+                        type="number"
+                        min="1"
+                        step="1"
+                        inputMode="numeric"
+                        label={intl.formatMessage({
+                          id: 'CheckoutPageWithInquiryProcess.budgetLabel',
+                        })}
+                        placeholder="8000"
+                      />
+                      <FieldSelect
+                        id={formId ? `${formId}.dateFlexible` : 'dateFlexible'}
+                        name="dateFlexible"
+                        label={intl.formatMessage({
+                          id: 'CheckoutPageWithInquiryProcess.flexibleLabel',
+                        })}
+                      >
+                        <option value="">
+                          {intl.formatMessage({
+                            id: 'CheckoutPageWithInquiryProcess.flexiblePlaceholder',
+                          })}
+                        </option>
+                        <option value="no">
+                          {intl.formatMessage({
+                            id: 'CheckoutPageWithInquiryProcess.flexibleNo',
+                          })}
+                        </option>
+                        <option value="yes">
+                          {intl.formatMessage({
+                            id: 'CheckoutPageWithInquiryProcess.flexibleYes',
+                          })}
+                        </option>
+                      </FieldSelect>
+                    </div>
                     <div className={css.section}>
                       <Heading as="h4" rootClassName={css.sectionHeading}>
                         <FormattedMessage

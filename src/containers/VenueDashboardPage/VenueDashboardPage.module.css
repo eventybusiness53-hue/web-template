@@ -242,7 +242,7 @@
   padding: 1px 8px;
   border-radius: 999px;
   background: var(--colorLavender);
-  color: #5b21b6;
+  color: var(--marketplaceColor);
   font-size: 12px;
   font-weight: var(--fontWeightBold);
 }

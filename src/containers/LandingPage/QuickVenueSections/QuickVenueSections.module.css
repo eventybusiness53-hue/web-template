@@ -14,12 +14,12 @@
 }
 
 .eyebrowOnDark {
-  color: #c4b5fd;
+  color: #e9a8ff;
 }
 
 .accent {
   font-style: italic;
-  color: var(--marketplaceColor);
+  color: var(--colorMagenta);
 }
 
 .accentWarm {

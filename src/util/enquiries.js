@@ -29,3 +29,39 @@ export const matchesStatusFilter = (filter, stateData) => {
   if (filter === 'closed') return !!stateData.isFinal;
   return true;
 };
+
+/**
+ * Clean up the QuickVenue enquiry details a guest entered at checkout.
+ *
+ * @param {Object} values form values
+ * @param {string|number} [values.guests]
+ * @param {string|number} [values.budget]
+ * @param {'yes'|'no'} [values.dateFlexible]
+ * @returns {{guests?: number, budget?: number, dateFlexible?: boolean}}
+ */
+export const pickEnquiryDetails = values => {
+  const toPositiveInt = v => {
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) && n > 0 ? n : undefined;
+  };
+  const details = {
+    guests: toPositiveInt(values?.guests),
+    budget: toPositiveInt(values?.budget),
+    dateFlexible:
+      values?.dateFlexible === 'yes' ? true : values?.dateFlexible === 'no' ? false : undefined,
+  };
+  return Object.fromEntries(Object.entries(details).filter(([, v]) => v !== undefined));
+};
+
+/**
+ * Put a one-line summary of the enquiry details above the guest's own message, so the
+ * venue sees them in the conversation. Returns the message unchanged without details.
+ *
+ * @param {string} summary e.g. "Guests: 80 · Budget: $8,000 · Date flexible: Yes"
+ * @param {string} message the guest's message
+ * @returns {string}
+ */
+export const composeEnquiryMessage = (summary, message) => {
+  const trimmed = (message || '').trim();
+  return summary ? `${summary}\n\n${trimmed}` : trimmed;
+};

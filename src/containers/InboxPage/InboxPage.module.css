@@ -476,7 +476,7 @@
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--colorLavender);
-  color: #5b21b6;
+  color: var(--marketplaceColor);
   font-size: 12px;
   line-height: 18px;
   font-weight: var(--fontWeightBold);
@@ -504,7 +504,7 @@
 
 .stateNoActionNeeded {
   background: var(--colorLavender);
-  color: #5b21b6;
+  color: var(--marketplaceColor);
 }
 
 .stateConcluded {

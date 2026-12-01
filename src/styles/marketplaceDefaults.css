@@ -56,9 +56,9 @@
   * In the future, we are planning to bring more --marketplace* CSS Properties
   * from hosted assets, which means that they could be managed through Console.
   */
-  --marketplaceColor: #6d28d9;
-  --marketplaceColorLight: #5b21b6;
-  --marketplaceColorDark: #8b5cf6;
+  --marketplaceColor: #3309ad;
+  --marketplaceColorLight: #26077f;
+  --marketplaceColorDark: #5b35c9;
 
   /* QuickVenue redesign tokens ("evening invitation") */
   --colorInk: #1e1530;
@@ -71,14 +71,16 @@
   --colorOffer: #ff8a4c;
   --colorOfferInk: #9a3412;
   --colorOfferSubtle: #ffe9dc;
+  /* Logo magenta: only for large display text (>= 24px) and decoration, it is too light for small text */
+  --colorMagenta: #d921ff;
 
   /** 
    * The fill color used by <PrimaryButton>
    * These might be overwritten by values from hosted assets
    */
-  --colorPrimaryButton: #6d28d9;
-  --colorPrimaryButtonDark: #5b21b6;
-  --colorPrimaryButtonLight: #7c3aed;
+  --colorPrimaryButton: #3309ad;
+  --colorPrimaryButtonDark: #26077f;
+  --colorPrimaryButtonLight: #4a22c4;
 
   /** 
    * The fill color used by <SecondaryButton>

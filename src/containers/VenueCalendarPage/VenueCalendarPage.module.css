@@ -213,7 +213,7 @@
 .dayOther {
   background: var(--colorLavender);
   border: 2px solid var(--marketplaceColor);
-  color: #3b0f86;
+  color: var(--marketplaceColorLight);
 }
 
 .dayPeak {
@@ -316,7 +316,7 @@
 
 .status_draft {
   background: var(--colorLavender);
-  color: #5b21b6;
+  color: var(--marketplaceColor);
 }
 
 .offerPrice {
