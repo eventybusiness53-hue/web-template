@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocation, useHistory } from 'react-router-dom';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
@@ -9,6 +9,7 @@ import { useRouteConfiguration } from '../../context/routeConfigurationContext';
 
 import { FormattedMessage, intlShape, useIntl } from '../../util/reactIntl';
 import { parse } from '../../util/urlHelpers';
+import { formatOfferDate } from '../../util/offers';
 import { getCurrentUserTypeRoles } from '../../util/userHelpers';
 import {
   propTypes,
@@ -151,6 +152,34 @@ const handleSortSelect = (tab, routeConfiguration, history) => urlParam => {
  * @param {stateDataShape} props.stateData - The state data
  * @returns {JSX.Element} inbox item component
  */
+/**
+ * How long an enquiry has been waiting, in whole hours or days.
+ *
+ * @param {Date} since
+ * @param {Date} now
+ * @returns {{unit: 'minutes'|'hours'|'days', value: number}|null}
+ */
+export const waitingTime = (since, now = new Date()) => {
+  if (!(since instanceof Date) || Number.isNaN(since.getTime())) {
+    return null;
+  }
+  const minutes = Math.max(0, Math.floor((now.getTime() - since.getTime()) / 60000));
+  if (minutes < 60) return { unit: 'minutes', value: minutes };
+  const hours = Math.floor(minutes / 60);
+  if (hours < 48) return { unit: 'hours', value: hours };
+  return { unit: 'days', value: Math.floor(hours / 24) };
+};
+
+// QuickVenue enquiry filters, based on the transaction state data
+export const STATUS_FILTERS = ['all', 'needsReply', 'inProgress', 'closed'];
+export const matchesStatusFilter = (filter, stateData) => {
+  if (!stateData) return false;
+  if (filter === 'needsReply') return !!stateData.actionNeeded;
+  if (filter === 'inProgress') return !stateData.actionNeeded && !stateData.isFinal;
+  if (filter === 'closed') return !!stateData.isFinal;
+  return true;
+};
+
 export const InboxItem = props => {
   const {
     transactionRole,
@@ -182,6 +211,9 @@ export const InboxItem = props => {
   const otherUserDisplayName = <UserDisplayName user={otherUser} intl={intl} />;
   const isOtherUserBanned = otherUser.attributes.banned;
 
+  const offerDate = formatOfferDate(listing?.attributes?.publicData?.offer_date);
+  const waited = waitingTime(tx.attributes?.lastTransitionedAt);
+
   const rowNotificationDot =
     isSaleNotification || isOrderNotification ? <div className={css.notificationDot} /> : null;
 
@@ -206,7 +238,10 @@ export const InboxItem = props => {
       >
         <div className={css.rowNotificationDot}>{rowNotificationDot}</div>
         <div className={css.itemUsername}>{otherUserDisplayName}</div>
-        <div className={css.itemTitle}>{listing?.attributes?.title}</div>
+        <div className={css.itemTitle}>
+          {listing?.attributes?.title}
+          {offerDate ? <span className={css.offerDateChip}>{offerDate}</span> : null}
+        </div>
         <div className={css.itemDetails}>
           {isBooking ? (
             <BookingTimeInfoMaybe transaction={tx} />
@@ -226,6 +261,14 @@ export const InboxItem = props => {
               values={{ transactionRole }}
             />
           </div>
+          {waited ? (
+            <div className={actionNeeded ? css.waitingBadge : css.updatedAgo}>
+              <FormattedMessage
+                id={actionNeeded ? 'InboxPage.waitingFor' : 'InboxPage.updatedAgo'}
+                values={{ unit: waited.unit, value: waited.value }}
+              />
+            </div>
+          ) : null}
         </div>
       </NamedLink>
     </div>
@@ -268,6 +311,7 @@ export const InboxPageComponent = props => {
     transactions,
   } = props;
   const { tab } = params;
+  const [statusFilter, setStatusFilter] = useState('all');
   const validTab = tab === 'orders' || tab === 'sales';
   if (!validTab) {
     return <NotFoundPage staticContext={props.staticContext} />;
@@ -292,15 +336,23 @@ export const InboxPageComponent = props => {
     const foundConfig = listingTypeConfigs?.find(pickType(listingType));
     return foundConfig;
   };
-  const toTxItem = tx => {
-    const transactionRole = isOrders ? TX_TRANSITION_ACTOR_CUSTOMER : TX_TRANSITION_ACTOR_PROVIDER;
-    let stateData = null;
+  const transactionRole = isOrders ? TX_TRANSITION_ACTOR_CUSTOMER : TX_TRANSITION_ACTOR_PROVIDER;
+  const getTxStateData = tx => {
     try {
-      stateData = getStateData({ transaction: tx, transactionRole, intl });
+      return getStateData({ transaction: tx, transactionRole, intl });
     } catch (error) {
       // If stateData is missing, omit the transaction from InboxItem list.
+      return null;
     }
+  };
+  const txWithStateData = transactions.map(tx => ({ tx, stateData: getTxStateData(tx) }));
+  const countFor = filter =>
+    txWithStateData.filter(({ stateData }) => matchesStatusFilter(filter, stateData)).length;
+  const visibleTransactions = txWithStateData.filter(({ stateData }) =>
+    matchesStatusFilter(statusFilter, stateData)
+  );
 
+  const toTxItem = ({ tx, stateData }) => {
     const publicData = tx?.listing?.attributes?.publicData || {};
     const foundListingTypeConfig = findListingTypeConfig(publicData);
     const { transactionType, stockType, availabilityType } = foundListingTypeConfig || {};
@@ -415,14 +467,41 @@ export const InboxPageComponent = props => {
             <FormattedMessage id="InboxPage.fetchFailed" />
           </p>
         ) : null}
+        {!fetchInProgress && transactions.length > 0 ? (
+          <div
+            className={css.statusFilters}
+            role="group"
+            aria-label={intl.formatMessage({ id: 'InboxPage.statusFilterLabel' })}
+          >
+            {STATUS_FILTERS.map(filter => (
+              <button
+                key={filter}
+                type="button"
+                className={classNames(css.statusFilter, {
+                  [css.statusFilterSelected]: statusFilter === filter,
+                })}
+                aria-pressed={statusFilter === filter}
+                onClick={() => setStatusFilter(filter)}
+              >
+                <FormattedMessage id={`InboxPage.statusFilter.${filter}`} />
+                <span className={css.statusFilterCount}>{countFor(filter)}</span>
+              </button>
+            ))}
+          </div>
+        ) : null}
         <ul className={css.itemList}>
           {!fetchInProgress ? (
-            transactions.map(toTxItem)
+            visibleTransactions.map(toTxItem)
           ) : (
             <li className={css.listItemsLoading}>
               <IconSpinner />
             </li>
           )}
+          {!fetchInProgress && !hasNoResults && visibleTransactions.length === 0 ? (
+            <li key="noFilterResults" className={css.noResults}>
+              <FormattedMessage id="InboxPage.noFilterResults" />
+            </li>
+          ) : null}
           {hasNoResults ? (
             <li key="noResults" className={css.noResults}>
               <FormattedMessage

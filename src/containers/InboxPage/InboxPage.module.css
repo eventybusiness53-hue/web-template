@@ -380,3 +380,147 @@
     color: var(--colorGrey300);
   }
 }
+
+/* ---------- QuickVenue enquiries restyle ---------- */
+
+.statusFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.statusFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--colorLavenderBorder);
+  border-radius: 999px;
+  background: var(--colorWhite);
+  color: var(--colorInk);
+  font-size: 14px;
+  font-weight: var(--fontWeightSemiBold);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--marketplaceColor);
+  }
+}
+
+.statusFilterSelected {
+  border-color: var(--colorInk);
+  background: var(--colorInk);
+  color: var(--colorWhite);
+
+  & .statusFilterCount {
+    background: #3d2f57;
+    color: var(--colorWhite);
+  }
+}
+
+.statusFilterCount {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--colorLavender);
+  font-size: 12px;
+}
+
+.listItem {
+  margin-bottom: 10px;
+  padding: 14px 16px;
+  border: 1px solid #ece5f3;
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorWhite);
+  transition: var(--transitionStyleButton);
+
+  &:last-child {
+    border-bottom: 1px solid #ece5f3;
+  }
+
+  &:hover {
+    border-color: var(--marketplaceColor);
+    box-shadow: 0 12px 28px -22px rgba(46, 16, 101, 0.5);
+  }
+
+  @media (--viewportLarge) {
+    margin-bottom: 12px;
+    padding: 16px 20px;
+  }
+}
+
+.item {
+  align-items: center;
+}
+
+.itemUsername {
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--colorInk);
+
+  @media (--viewportMedium) {
+    line-height: 22px;
+  }
+}
+
+.itemTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--colorInkSoft);
+}
+
+.offerDateChip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--colorLavender);
+  color: #5b21b6;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--fontWeightBold);
+}
+
+.itemState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.stateName {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: var(--fontWeightBold);
+}
+
+.stateActionNeeded {
+  background: var(--colorOfferSubtle);
+  color: var(--colorOfferInk);
+}
+
+.stateNoActionNeeded {
+  background: var(--colorLavender);
+  color: #5b21b6;
+}
+
+.stateConcluded {
+  background: var(--colorGrey50);
+  color: var(--colorGrey600);
+}
+
+.waitingBadge {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--fontWeightBold);
+  color: var(--colorOfferInk);
+}
+
+.updatedAgo {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--colorInkMuted);
+}

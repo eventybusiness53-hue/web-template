@@ -63,6 +63,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.accepted.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -131,6 +138,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -197,6 +211,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.delivered.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -271,6 +292,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.preauthorized.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -337,6 +365,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.declined.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -407,6 +442,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.expired.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -473,6 +515,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -543,6 +592,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.payment-expired.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -609,6 +665,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -679,6 +742,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -735,6 +805,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.inquiry.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -805,6 +882,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.accepted.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -871,6 +955,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.delivered.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -941,6 +1032,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.declined.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1007,6 +1105,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.pending-payment.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -1077,6 +1182,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.pending-payment.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1143,6 +1255,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.reviewed-by-customer.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -1213,6 +1332,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.reviewed-by-provider.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1279,6 +1405,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
       >
         <span>
           InboxPage.default-booking.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -1349,6 +1482,13 @@ exports[`InboxPage InboxItem: default-booking process with "day" check booking: 
           InboxPage.default-booking.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1415,6 +1555,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.accepted.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -1485,6 +1632,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1551,6 +1705,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.delivered.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -1621,6 +1782,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.preauthorized.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1687,6 +1855,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.declined.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -1757,6 +1932,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.expired.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1823,6 +2005,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -1893,6 +2082,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.payment-expired.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -1959,6 +2155,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -2029,6 +2232,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2085,6 +2295,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.inquiry.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -2155,6 +2372,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.accepted.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2221,6 +2445,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.delivered.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -2291,6 +2522,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.declined.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2357,6 +2595,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.pending-payment.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -2427,6 +2672,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.pending-payment.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2493,6 +2745,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.reviewed-by-customer.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -2563,6 +2822,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.reviewed-by-provider.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2629,6 +2895,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
       >
         <span>
           InboxPage.default-booking.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -2699,6 +2972,13 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
           InboxPage.default-booking.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2755,6 +3035,13 @@ exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check 
       >
         <span>
           InboxPage.default-inquiry.free-inquiry.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -2815,6 +3102,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.completed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2871,6 +3165,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -2931,6 +3232,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.completed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -2987,6 +3295,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.canceled.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -3047,6 +3362,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3103,6 +3425,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-accepted.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -3163,6 +3492,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.customer-offer-pending.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3219,6 +3555,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-rejected.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -3279,6 +3622,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.offer-rejected.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3335,6 +3685,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -3395,6 +3752,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.delivered.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3451,6 +3815,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.delivered.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -3511,6 +3882,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3567,6 +3945,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.payment-expired.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -3627,6 +4012,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3683,6 +4075,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -3743,6 +4142,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.inquiry.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3799,6 +4205,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -3859,6 +4272,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.offer-pending.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -3915,6 +4335,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -3975,6 +4402,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.completed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4031,6 +4465,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -4091,6 +4532,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4147,6 +4595,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.canceled.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -4207,6 +4662,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4263,6 +4725,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.delivered.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -4323,6 +4792,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.delivered.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4379,6 +4855,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-rejected.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -4439,6 +4922,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.offer-rejected.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4495,6 +4985,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.request-rejected.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -4555,6 +5052,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.changes-requested.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4611,6 +5115,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -4671,6 +5182,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.offer-pending.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4727,6 +5245,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-pending.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -4787,6 +5312,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.offer-rejected.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4843,6 +5375,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.offer-rejected.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -4903,6 +5442,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.request-rejected.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -4959,6 +5505,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.changes-requested.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -5019,6 +5572,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.pending-payment.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5075,6 +5635,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.quote-requested.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -5135,6 +5702,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.reviewed-by-customer.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5191,6 +5765,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.reviewed-by-provider.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -5251,6 +5832,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5307,6 +5895,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -5367,6 +5962,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.update-pending.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5425,6 +6027,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
           InboxPage.default-negotiation.update-pending.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5481,6 +6090,13 @@ exports[`InboxPage InboxItem: default-negotiation process with "request" check n
       >
         <span>
           InboxPage.default-negotiation.request-rejected.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -5545,6 +6161,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" InboxItem wit
           InboxPage.default-purchase.purchased.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5605,6 +6228,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.canceled.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -5669,6 +6299,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5729,6 +6366,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.completed.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -5793,6 +6437,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.received.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5855,6 +6506,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.canceled.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -5915,6 +6573,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.canceled.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -5983,6 +6648,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.purchased.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6043,6 +6715,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.disputed.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -6107,6 +6786,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6167,6 +6853,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.payment-expired.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -6231,6 +6924,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6293,6 +6993,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6349,6 +7056,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.inquiry.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -6413,6 +7127,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.delivered.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6473,6 +7194,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.received.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -6537,6 +7265,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.received.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6597,6 +7332,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.received.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -6661,6 +7403,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.disputed.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6721,6 +7470,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.delivered.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -6785,6 +7541,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.pending-payment.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6845,6 +7608,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.pending-payment.status
+        </span>
+      </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
         </span>
       </div>
     </div>
@@ -6909,6 +7679,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.reviewed-by-customer.status
         </span>
       </div>
+      <div
+        class="waitingBadge"
+      >
+        <span>
+          InboxPage.waitingFor
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -6969,6 +7746,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.reviewed-by-provider.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
@@ -7033,6 +7817,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
           InboxPage.default-purchase.reviewed.status
         </span>
       </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
+        </span>
+      </div>
     </div>
   </a>
 </div>
@@ -7093,6 +7884,13 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       >
         <span>
           InboxPage.default-purchase.reviewed.status
+        </span>
+      </div>
+      <div
+        class="updatedAgo"
+      >
+        <span>
+          InboxPage.updatedAgo
         </span>
       </div>
     </div>
