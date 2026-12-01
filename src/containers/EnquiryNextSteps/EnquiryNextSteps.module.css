@@ -1,0 +1,112 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  margin: 0 24px 24px;
+  padding: 20px 20px 8px;
+  border-radius: var(--borderRadiusLarge, 16px);
+  background: var(--colorWhite);
+  border: 1px solid var(--colorLavenderBorder, #ddd2ff);
+  box-shadow: 0 8px 24px rgba(30, 21, 48, 0.06);
+
+  @media (--viewportMedium) {
+    margin: 0 0 32px;
+    padding: 24px 28px 12px;
+  }
+}
+
+.heading {
+  margin: 0 0 16px;
+  padding: 0;
+  font-family: var(--fontFamilyDisplay, inherit);
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--colorInk, #1e1530);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+
+  /* connector line between markers */
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 13px;
+    top: 30px;
+    bottom: 4px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--colorLavenderBorder, #ddd2ff);
+  }
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: var(--fontWeightBold);
+  background: var(--colorLavender, #f1ecff);
+  color: var(--marketplaceColor);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 3px;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--colorInk, #1e1530);
+  line-height: 22px;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colorGrey700);
+}
+
+.done {
+  & .marker {
+    background: var(--marketplaceColor);
+    color: var(--colorWhite);
+  }
+
+  &::before {
+    background: var(--marketplaceColor) !important;
+  }
+
+  & .text {
+    color: var(--colorGrey500);
+  }
+}
+
+.current {
+  & .marker {
+    background: var(--colorOffer, #ff8a4c);
+    color: var(--colorWhite);
+    box-shadow: 0 0 0 4px var(--colorOfferSubtle, #fff1e8);
+  }
+}
+
+.upcoming {
+  & .title {
+    color: var(--colorGrey700);
+  }
+}

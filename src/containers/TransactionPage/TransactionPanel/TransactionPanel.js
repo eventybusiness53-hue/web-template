@@ -132,6 +132,7 @@ export class TransactionPanelComponent extends Component {
       transactionFieldsComponent,
       sendMessageForm,
       afterConversation,
+      beforeConversation,
     } = this.props;
 
     const hasTransitions = transitions.length > 0;
@@ -279,6 +280,7 @@ export class TransactionPanelComponent extends Component {
                 />
               </div>
             ) : null}
+            {beforeConversation || null}
             <FeedSection
               rootClassName={css.feedContainer}
               hasMessages={messages.length > 0}
