@@ -25,6 +25,7 @@ import {
   CustomExtendedDataField,
 } from '../../../../components';
 // Import modules from this directory
+import FieldOfferDate from './FieldOfferDate';
 import css from './EditListingDetailsForm.module.css';
 
 const TITLE_MAX_LENGTH = 60;
@@ -258,18 +259,28 @@ const AddListingFields = props => {
     const isTargetCategory = isFieldForCategory(targetCategoryIds, fieldConfig);
 
     return isKnownSchemaType && isProviderScope && isTargetListingType && isTargetCategory
-      ? [
-          ...pickedFields,
-          <CustomExtendedDataField
-            key={namespacedKey}
-            name={namespacedKey}
-            fieldConfig={fieldConfig}
-            defaultRequiredMessage={intl.formatMessage({
-              id: 'EditListingDetailsForm.defaultRequiredMessage',
-            })}
-            formId={formId}
-          />,
-        ]
+      ? key === 'offer_date' && schemaType === 'text'
+        ? [
+            ...pickedFields,
+            <FieldOfferDate
+              key={namespacedKey}
+              name={namespacedKey}
+              fieldConfig={fieldConfig}
+              formId={formId}
+            />,
+          ]
+        : [
+            ...pickedFields,
+            <CustomExtendedDataField
+              key={namespacedKey}
+              name={namespacedKey}
+              fieldConfig={fieldConfig}
+              defaultRequiredMessage={intl.formatMessage({
+                id: 'EditListingDetailsForm.defaultRequiredMessage',
+              })}
+              formId={formId}
+            />,
+          ]
       : pickedFields;
   }, []);
 

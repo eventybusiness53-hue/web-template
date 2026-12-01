@@ -479,6 +479,8 @@
   "FieldDateRangeInput.invalidStartDate": "The start date is not valid",
   "FieldDateRangeInput.screenReaderInputMessage": "Date input",
   "FieldDateRangeInput.startDatePlaceholderText": "Add start date",
+  "FieldOfferDate.format": "Choose a date from the calendar.",
+  "FieldOfferDate.past": "This date has passed. Choose a date from today onwards.",
   "FieldReviewRating.star1": "Bad experience - 1 star",
   "FieldReviewRating.star2": "Not so nice - 2 stars",
   "FieldReviewRating.star3": "OK - 3 stars",
