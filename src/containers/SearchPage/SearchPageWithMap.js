@@ -28,6 +28,7 @@ import {
 import FilterComponent from './FilterComponent';
 import SearchMap from './SearchMap/SearchMap';
 import MainPanelHeader from './MainPanelHeader/MainPanelHeader';
+import OffersOnlyToggle from './OffersOnlyToggle/OffersOnlyToggle';
 import SearchFiltersSecondary from './SearchFiltersSecondary/SearchFiltersSecondary';
 import SearchFiltersPrimary from './SearchFiltersPrimary/SearchFiltersPrimary';
 import SearchFiltersMobile from './SearchFiltersMobile/SearchFiltersMobile';
@@ -376,6 +377,11 @@ export class SearchPageComponent extends Component {
               searchListingsError={searchListingsError}
               noResultsInfo={noResultsInfo}
             >
+              <OffersOnlyToggle
+                listingFields={config?.listing?.listingFields}
+                urlQueryParams={validQueryParams}
+                onChange={this.getHandleChangedValueFn(true)}
+              />
               <SearchFiltersPrimary {...propsForSecondaryFiltersToggle}>
                 {availablePrimaryFilters.map(filterConfig => {
                   const key = `SearchFiltersPrimary.${filterConfig.scope || 'built-in'}.${

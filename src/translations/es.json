@@ -773,6 +773,7 @@
   "NotFoundPage.title": "Página no encontrada",
   "NumberInput.decrementButton": "Reducir el valor en uno",
   "NumberInput.incrementButton": "Aumentar el valor en uno",
+  "OffersOnlyToggle.label": "Date offers only",
   "OrderBreakdown.baseUnitDay": "{unitPrice} × {quantity, number} {quantity, plural, one {día} other {días}}",
   "OrderBreakdown.baseUnitDaySeats": "{unitPrice} × {quantity, number} {quantity, plural, one {día} other {días}} × { seats, number } { seats, plural, one {plaza} other {plazas} }",
   "OrderBreakdown.baseUnitDigitalItem": "Precio",

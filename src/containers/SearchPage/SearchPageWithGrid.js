@@ -22,6 +22,7 @@ import {
 
 import FilterComponent from './FilterComponent';
 import MainPanelHeader from './MainPanelHeader/MainPanelHeader';
+import OffersOnlyToggle from './OffersOnlyToggle/OffersOnlyToggle';
 import SearchFiltersMobile from './SearchFiltersMobile/SearchFiltersMobile';
 import SortBy from './SortBy/SortBy';
 import SearchResultsPanel from './SearchResultsPanel/SearchResultsPanel';
@@ -302,7 +303,13 @@ export class SearchPageComponent extends Component {
                 searchInProgress={searchInProgress}
                 searchListingsError={searchListingsError}
                 noResultsInfo={noResultsInfo}
-              />
+              >
+                <OffersOnlyToggle
+                  listingFields={config?.listing?.listingFields}
+                  urlQueryParams={validQueryParams}
+                  onChange={this.getHandleChangedValueFn(true)}
+                />
+              </MainPanelHeader>
               <div
                 className={classNames(css.listingsForGridVariant, {
                   [css.newSearchInProgress]: !(listingsAreLoaded || searchListingsError),
