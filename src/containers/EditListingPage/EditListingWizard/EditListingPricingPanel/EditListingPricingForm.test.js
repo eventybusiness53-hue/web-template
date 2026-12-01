@@ -41,3 +41,27 @@ describe('EditListingDeliveryForm', () => {
     expect(screen.getByRole('button', { name: saveActionMsg })).toBeEnabled();
   });
 });
+
+describe('OfferSavingHint', () => {
+  const { OfferSavingHint } = require('./EditListingPricingForm');
+  const { renderWithProviders } = require('../../../../util/testHelpers');
+  const { Money } = require('../../../../util/sdkLoader').types;
+
+  it('shows the saving against the usual price', () => {
+    const { getByText } = renderWithProviders(
+      <OfferSavingHint price={new Money(7000, 'AUD')} standardPrice={100} currency="AUD" />
+    );
+    expect(getByText('EditListingPricingForm.savingHint')).toBeInTheDocument();
+  });
+
+  it('warns when there is no saving and stays empty without a usual price', () => {
+    const { getByText } = renderWithProviders(
+      <OfferSavingHint price={new Money(12000, 'AUD')} standardPrice={100} currency="AUD" />
+    );
+    expect(getByText('EditListingPricingForm.noSavingHint')).toBeInTheDocument();
+    const { container } = renderWithProviders(
+      <OfferSavingHint price={new Money(12000, 'AUD')} currency="AUD" />
+    );
+    expect(container).toBeEmptyDOMElement();
+  });
+});

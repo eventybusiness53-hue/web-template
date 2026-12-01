@@ -162,6 +162,7 @@ const EditListingPricingPanel = props => {
         <EditListingPricingForm
           className={css.form}
           initialValues={initialValues}
+          standardPrice={Number(listing?.attributes?.publicData?.standard_price) || null}
           onSubmit={values => {
             const { price } = values;
 

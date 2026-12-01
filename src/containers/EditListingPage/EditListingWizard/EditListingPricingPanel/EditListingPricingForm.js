@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatWholeDollars } from '../../../../util/offers';
 import { Form as FinalForm } from 'react-final-form';
 import arrayMutators from 'final-form-arrays';
 import classNames from 'classnames';
@@ -89,6 +90,39 @@ const ErrorMessages = props => {
  * @param {Object} [props.fetchErrors] - The fetch errors
  * @returns {JSX.Element}
  */
+/**
+ * QuickVenue: shows the saving guests will see, from the venue's usual price.
+ */
+export const OfferSavingHint = ({ price, standardPrice, currency }) => {
+  const offer = price?.amount != null ? price.amount / 100 : null;
+  if (!standardPrice || offer == null) {
+    return standardPrice ? (
+      <p className={css.savingHint}>
+        <FormattedMessage
+          id="EditListingPricingForm.usualPriceHint"
+          values={{ usual: formatWholeDollars(standardPrice, currency) }}
+        />
+      </p>
+    ) : null;
+  }
+  const percent = Math.round(((standardPrice - offer) / standardPrice) * 100);
+  return percent > 0 ? (
+    <p className={css.savingHint}>
+      <FormattedMessage
+        id="EditListingPricingForm.savingHint"
+        values={{ usual: formatWholeDollars(standardPrice, currency), percent }}
+      />
+    </p>
+  ) : (
+    <p className={css.savingHintWarn}>
+      <FormattedMessage
+        id="EditListingPricingForm.noSavingHint"
+        values={{ usual: formatWholeDollars(standardPrice, currency) }}
+      />
+    </p>
+  );
+};
+
 export const EditListingPricingForm = props => (
   <FinalForm
     mutators={{ ...arrayMutators }}
@@ -116,6 +150,7 @@ export const EditListingPricingForm = props => (
         fetchErrors,
         initialValues: formInitialValues,
         values: formValues,
+        standardPrice,
       } = formRenderProps;
 
       const intl = useIntl();
@@ -170,6 +205,14 @@ export const EditListingPricingForm = props => (
               validate={priceValidators}
             />
           )}
+
+          {!isUsingPriceVariants ? (
+            <OfferSavingHint
+              price={formValues?.price}
+              standardPrice={standardPrice}
+              currency={marketplaceCurrency}
+            />
+          ) : null}
 
           {isFixedLengthBooking ? (
             <StartTimeInterval

@@ -38,3 +38,23 @@
     margin-top: 100px;
   }
 }
+
+/* QuickVenue: saving guests will see */
+.savingHint,
+.savingHintWarn {
+  margin: -8px 0 24px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.savingHint {
+  background: var(--colorOfferSubtle, #fff1e8);
+  color: var(--colorOfferInk, #9a3c0c);
+}
+
+.savingHintWarn {
+  background: var(--colorGrey50);
+  color: var(--colorGrey700);
+}
