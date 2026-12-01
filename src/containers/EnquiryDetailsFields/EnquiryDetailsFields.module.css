@@ -1,0 +1,13 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 8px 0 24px;
+
+  @media (--viewportMedium) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 16px 0 24px;
+  }
+}

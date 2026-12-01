@@ -47,6 +47,7 @@ import DetailsSideCard from './DetailsSideCard/DetailsSideCard.js';
 import MobileListingImage from './MobileListingImage/MobileListingImage.js';
 import LocationDetails from './LocationDetails/LocationDetails.js';
 import MakeOfferForm from './MakeOfferForm/MakeOfferForm.js';
+import GuestRequestPanel from './GuestRequestPanel.js';
 
 import { makeOffer } from './MakeOfferPage.duck.js';
 
@@ -247,6 +248,12 @@ const MakeOfferPageComponent = props => {
             listingLocation={publicData?.location}
             intl={intl}
             sectionHeadingClassName={css.locationHeading}
+          />
+
+          <GuestRequestPanel
+            details={transaction?.attributes?.protectedData?.quickvenueEnquiry}
+            offerDate={publicData?.offer_date}
+            currency={config.currency}
           />
 
           <section className={css.paymentContainer}>

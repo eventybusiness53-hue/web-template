@@ -17,6 +17,8 @@ import {
   PrimaryButton,
 } from '../../../components/index.js';
 
+import EnquiryDetailsFields from '../../EnquiryDetailsFields/EnquiryDetailsFields';
+
 import css from './RequestQuoteForm.module.css';
 
 /**
@@ -82,6 +84,7 @@ export const RequestQuoteForm = props => {
                   ))}
                 </div>
               ) : null}
+              <EnquiryDetailsFields formId={formId} />
               <FieldTextInput
                 className={css.fieldDefaultMessage}
                 type="textarea"

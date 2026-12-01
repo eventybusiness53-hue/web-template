@@ -1,0 +1,48 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  border-radius: var(--borderRadiusLarge, 16px);
+  background-color: var(--colorLavender, #f1ecff);
+  border: 1px solid var(--colorLavenderBorder, #ddd2ff);
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 28px;
+  font-family: var(--fontFamilyDisplay, inherit);
+  color: var(--colorInk, #1e1530);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 0;
+
+  & dt {
+    font-size: 13px;
+    color: var(--colorGrey700);
+  }
+
+  & dd {
+    margin: 2px 0 0;
+    font-size: 20px;
+    font-weight: var(--fontWeightBold);
+    color: var(--colorInk, #1e1530);
+  }
+}
+
+.item {
+  min-width: 0;
+}
+
+.hint {
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colorGrey700);
+}

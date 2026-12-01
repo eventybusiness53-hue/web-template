@@ -65,3 +65,41 @@ export const composeEnquiryMessage = (summary, message) => {
   const trimmed = (message || '').trim();
   return summary ? `${summary}\n\n${trimmed}` : trimmed;
 };
+
+/**
+ * One-line summary of the enquiry details, e.g. "Guests: 80 · Budget: $8,000 · Date flexible: Yes".
+ *
+ * @param {Object} intl react-intl object
+ * @param {{guests?: number, budget?: number, dateFlexible?: boolean}} details
+ * @param {string} currency ISO 4217, e.g. AUD
+ * @returns {string} empty when there are no details
+ */
+export const buildEnquirySummary = (intl, details, currency = 'AUD') =>
+  [
+    details?.guests
+      ? intl.formatMessage(
+          { id: 'CheckoutPageWithInquiryProcess.summaryGuests' },
+          { guests: details.guests }
+        )
+      : null,
+    details?.budget
+      ? intl.formatMessage(
+          { id: 'CheckoutPageWithInquiryProcess.summaryBudget' },
+          {
+            budget: intl.formatNumber(details.budget, {
+              style: 'currency',
+              currency,
+              maximumFractionDigits: 0,
+            }),
+          }
+        )
+      : null,
+    details?.dateFlexible != null
+      ? intl.formatMessage(
+          { id: 'CheckoutPageWithInquiryProcess.summaryFlexible' },
+          { flexible: details.dateFlexible ? 'yes' : 'no' }
+        )
+      : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');

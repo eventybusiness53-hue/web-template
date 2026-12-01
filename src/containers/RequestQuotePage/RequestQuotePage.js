@@ -38,6 +38,11 @@ import MobileListingImage from './MobileListingImage/MobileListingImage.js';
 import LocationDetails from './LocationDetails/LocationDetails.js';
 import RequestQuoteForm from './RequestQuoteForm/RequestQuoteForm.js';
 
+import {
+  buildEnquirySummary,
+  composeEnquiryMessage,
+  pickEnquiryDetails,
+} from '../../util/enquiries.js';
 import { requestQuote } from './RequestQuotePage.duck.js';
 
 import css from './RequestQuotePage.module.css';
@@ -67,7 +72,12 @@ const handleSubmit = (submitting, setSubmitting, props, transactionFieldConfigs)
 
   const { history, config, routeConfiguration, listing, onRequestQuote, onSubmitCallback } = props;
 
-  const { customerDefaultMessage } = values;
+  const { intl } = props;
+  const enquiryDetails = pickEnquiryDetails(values);
+  const customerDefaultMessage = composeEnquiryMessage(
+    buildEnquirySummary(intl, enquiryDetails, config?.currency || 'AUD'),
+    values.customerDefaultMessage
+  );
 
   const { listingType, transactionProcessAlias, unitType } = listing?.attributes?.publicData || {};
 
@@ -76,6 +86,7 @@ const handleSubmit = (submitting, setSubmitting, props, transactionFieldConfigs)
     listingId: listing?.id,
     protectedData: {
       ...(customerDefaultMessage ? { customerDefaultMessage } : {}),
+      ...(Object.keys(enquiryDetails).length > 0 ? { quickvenueEnquiry: enquiryDetails } : {}),
       ...getTransactionTypeData(listingType, unitType, config),
       ...pickTransactionFieldsData(values, 'protected', true, transactionFieldConfigs),
     },
