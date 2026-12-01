@@ -162,6 +162,14 @@ const TopbarMobileMenu = props => {
     </li>
   ) : null;
 
+  const venueCalendarLinkMaybe = showCreateListingsLink ? (
+    <li className={classNames(css.navigationLink, currentPageClass('VenueCalendarPage'))}>
+      <NamedLink name="VenueCalendarPage">
+        <FormattedMessage id="TopbarMobileMenu.venueCalendarLink" />
+      </NamedLink>
+    </li>
+  ) : null;
+
   return (
     <div className={css.root}>
       <AvatarLarge className={css.avatar} user={currentUser} />
@@ -181,6 +189,7 @@ const TopbarMobileMenu = props => {
             </NamedLink>
           </li>
           {manageListingsLinkMaybe}
+          {venueCalendarLinkMaybe}
           <li className={classNames(css.navigationLink, currentPageClass('ProfileSettingsPage'))}>
             <NamedLink name="ProfileSettingsPage">
               <FormattedMessage id="TopbarMobileMenu.profileSettingsLink" />

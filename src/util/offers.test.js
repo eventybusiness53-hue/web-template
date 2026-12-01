@@ -20,3 +20,22 @@ describe('offers', () => {
     expect(formatWholeDollars(7350)).toBe('$7,350');
   });
 });
+
+describe('offer dates', () => {
+  const { parseIsoDate, formatOfferDate, toIsoDate } = require('./offers');
+
+  it('formats ISO dates and keeps free text as typed', () => {
+    expect(formatOfferDate('2027-02-22')).toBe('Mon 22 Feb');
+    expect(formatOfferDate('Sun 22 Feb')).toBe('Sun 22 Feb');
+    expect(formatOfferDate(undefined)).toBeNull();
+  });
+
+  it('rejects impossible dates', () => {
+    expect(parseIsoDate('2027-02-30')).toBeNull();
+    expect(parseIsoDate('2027-03-13')).toEqual({ year: 2027, month: 3, day: 13, weekday: 6 });
+  });
+
+  it('builds ISO dates', () => {
+    expect(toIsoDate(2027, 3, 5)).toBe('2027-03-05');
+  });
+});
