@@ -1,4 +1,5 @@
 import { SCHEMA_TYPE_ENUM, SCHEMA_TYPE_MULTI_ENUM } from '../../util/types';
+import { withoutAutoListingFields } from '../../util/offers';
 import { omit } from '../../util/common';
 import { createResourceLocatorString, matchPathname } from '../../util/routes';
 import {
@@ -462,7 +463,7 @@ export const pickListingFieldFilters = params => {
  * @returns Array of grouped arrays. First subarray contains primary configs and the second contains secondary configs.
  */
 export const groupListingFieldConfigs = (configs, activeListingTypes) =>
-  configs.reduce(
+  withoutAutoListingFields(configs).reduce(
     (grouped, config) => {
       const [primary, secondary] = grouped;
       const { listingTypeConfig = {}, filterConfig } = config;

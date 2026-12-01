@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { withOfferMonth } from '../../util/offers';
 
 import { updatedEntities, denormalisedEntities } from '../../util/data';
 import { storableError } from '../../util/errors';
@@ -72,7 +73,7 @@ export const createOfferDraft = createAsyncThunk(
     const data = {
       title,
       description,
-      publicData: newPublicData,
+      publicData: withOfferMonth(newPublicData),
       price: new Money(Math.round(offerPrice * 100), currency),
       ...(geolocation ? { geolocation } : {}),
       ...(availabilityPlan ? { availabilityPlan } : {}),

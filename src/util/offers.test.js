@@ -59,3 +59,25 @@ describe('expired offers', () => {
     expect(result.map(x => x.id)).toEqual(['plain', 'soon']);
   });
 });
+
+describe('offer month', () => {
+  const { offerMonthFromIso, withOfferMonth, withoutAutoListingFields } = require('./offers');
+  it('derives the month number from the offer date', () => {
+    expect(offerMonthFromIso('2027-02-22')).toEqual(202702);
+    expect(offerMonthFromIso('nope')).toBeNull();
+  });
+  it('sets or clears offer_month only when offer_date is saved', () => {
+    expect(withOfferMonth({ offer_date: '2027-02-22', x: 1 })).toEqual({
+      offer_date: '2027-02-22',
+      x: 1,
+      offer_month: 202702,
+    });
+    expect(withOfferMonth({ offer_date: null })).toEqual({ offer_date: null, offer_month: null });
+    expect(withOfferMonth({ x: 1 })).toEqual({ x: 1 });
+  });
+  it('hides the automatic field from configs', () => {
+    expect(withoutAutoListingFields([{ key: 'offer_month' }, { key: 'a' }])).toEqual([
+      { key: 'a' },
+    ]);
+  });
+});

@@ -1,0 +1,40 @@
+.root {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.chip {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--colorLavenderBorder);
+  border-radius: 999px;
+  background: var(--colorWhite);
+  color: var(--colorInk);
+  font-size: 14px;
+  font-weight: var(--fontWeightMedium);
+  cursor: pointer;
+  transition: var(--transitionStyleButton);
+
+  &:hover {
+    border-color: var(--marketplaceColor);
+  }
+}
+
+.selected {
+  border-color: var(--marketplaceColor);
+  background: var(--marketplaceColor);
+  color: var(--colorWhite);
+
+  &:hover {
+    color: var(--colorWhite);
+  }
+}

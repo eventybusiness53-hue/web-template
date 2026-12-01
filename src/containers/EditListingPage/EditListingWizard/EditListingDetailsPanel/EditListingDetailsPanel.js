@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { withoutAutoListingFields } from '../../../../util/offers';
 import classNames from 'classnames';
 
 // Import util modules
@@ -446,7 +447,7 @@ const EditListingDetailsPanel = props => {
           }
           categoryPrefix={categoryKey}
           onListingTypeChange={onListingTypeChange}
-          listingFieldsConfig={listingFields}
+          listingFieldsConfig={withoutAutoListingFields(listingFields)}
           listingCurrency={listing?.attributes?.price?.currency}
           marketplaceCurrency={config.currency}
           marketplaceName={config.marketplaceName}

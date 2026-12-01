@@ -1,4 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { withOfferMonth } from '../../util/offers';
 
 import { omit } from '../../util/common';
 import { types as sdkTypes, file as sdkFile, createImageVariantConfig } from '../../util/sdkLoader';
@@ -233,7 +234,11 @@ export const createListingDraftThunk = createAsyncThunk(
 
     // If images should be saved, create array out of the image UUIDs for the API call
     const imageProperty = typeof images !== 'undefined' ? { images: imageIds(images) } : {};
-    const ownListingValues = { ...imageProperty, ...rest };
+    const ownListingValues = {
+      ...imageProperty,
+      ...rest,
+      ...(rest.publicData ? { publicData: withOfferMonth(rest.publicData) } : {}),
+    };
 
     const imageVariantInfo = getImageVariantInfo(config.layout.listingImage);
     const queryParams = {
@@ -277,7 +282,12 @@ export const updateListingThunk = createAsyncThunk(
 
     // If images should be saved, create array out of the image UUIDs for the API call
     const imageProperty = typeof images !== 'undefined' ? { images: imageIds(images) } : {};
-    const ownListingUpdateValues = { id, ...imageProperty, ...rest };
+    const ownListingUpdateValues = {
+      id,
+      ...imageProperty,
+      ...rest,
+      ...(rest.publicData ? { publicData: withOfferMonth(rest.publicData) } : {}),
+    };
     const imageVariantInfo = getImageVariantInfo(config.layout.listingImage);
     const queryParams = {
       expand: true,

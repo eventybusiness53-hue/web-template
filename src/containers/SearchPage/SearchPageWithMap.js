@@ -30,6 +30,7 @@ import FilterComponent from './FilterComponent';
 import SearchMap from './SearchMap/SearchMap';
 import MainPanelHeader from './MainPanelHeader/MainPanelHeader';
 import OffersOnlyToggle from './OffersOnlyToggle/OffersOnlyToggle';
+import OfferMonthChips from './OfferMonthChips/OfferMonthChips';
 import SearchFiltersSecondary from './SearchFiltersSecondary/SearchFiltersSecondary';
 import SearchFiltersPrimary from './SearchFiltersPrimary/SearchFiltersPrimary';
 import SearchFiltersMobile from './SearchFiltersMobile/SearchFiltersMobile';
@@ -380,6 +381,11 @@ export class SearchPageComponent extends Component {
               noResultsInfo={noResultsInfo}
             >
               <OffersOnlyToggle
+                listingFields={config?.listing?.listingFields}
+                urlQueryParams={validQueryParams}
+                onChange={this.getHandleChangedValueFn(true)}
+              />
+              <OfferMonthChips
                 listingFields={config?.listing?.listingFields}
                 urlQueryParams={validQueryParams}
                 onChange={this.getHandleChangedValueFn(true)}

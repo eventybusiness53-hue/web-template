@@ -1,4 +1,5 @@
 import React from 'react';
+import { withoutAutoListingFields } from '../../util/offers';
 
 // Utils
 import {
@@ -28,7 +29,7 @@ const CustomListingFields = props => {
   const currentCategories = Object.values(categoriesObj);
 
   // Fields are shown by default. Set showConfig.displayOnListingPage to false to explicitly hide a field.
-  const displayableFieldConfigs = listingFieldConfigs.filter(
+  const displayableFieldConfigs = withoutAutoListingFields(listingFieldConfigs).filter(
     fieldConfig => fieldConfig.showConfig?.displayOnListingPage !== false
   );
 

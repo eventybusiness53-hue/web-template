@@ -129,3 +129,40 @@ export const isOfferExpired = (listing, todayIso = todayIsoDate()) => {
  */
 export const withoutExpiredOffers = (listings, todayIso = todayIsoDate()) =>
   (listings || []).filter(l => !isOfferExpired(l, todayIso));
+
+// QuickVenue keeps a numeric month (e.g. 202702) next to the offer date, so guests can
+// browse offers by month. It is set automatically and never shown in forms.
+export const OFFER_MONTH_KEY = 'offer_month';
+export const AUTO_LISTING_FIELD_KEYS = [OFFER_MONTH_KEY];
+
+/**
+ * @param {string} iso YYYY-MM-DD
+ * @returns {number|null} e.g. 202702
+ */
+export const offerMonthFromIso = iso => {
+  const parts = parseIsoDate(iso);
+  return parts ? parts.year * 100 + parts.month : null;
+};
+
+/**
+ * When publicData carries offer_date, set offer_month to match (null clears it).
+ * publicData without offer_date is returned unchanged.
+ *
+ * @param {Object} publicData
+ * @returns {Object}
+ */
+export const withOfferMonth = publicData => {
+  if (!publicData || !Object.prototype.hasOwnProperty.call(publicData, 'offer_date')) {
+    return publicData;
+  }
+  return { ...publicData, [OFFER_MONTH_KEY]: offerMonthFromIso(publicData.offer_date) };
+};
+
+/**
+ * Listing field configs without the automatic ones, for forms, filters and display.
+ *
+ * @param {Array<Object>} configs
+ * @returns {Array<Object>}
+ */
+export const withoutAutoListingFields = configs =>
+  (configs || []).filter(c => !AUTO_LISTING_FIELD_KEYS.includes(c?.key));
