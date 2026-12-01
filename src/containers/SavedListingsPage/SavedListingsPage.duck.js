@@ -42,7 +42,7 @@ export const fetchSavedListings = createAsyncThunk(
           'publicData.offer_date',
           'publicData.standard_price',
         ],
-        'fields.user': ['profile.displayName', 'profile.abbreviatedName'],
+        'fields.user': ['profile.displayName', 'profile.abbreviatedName', 'profile.publicData'],
         'fields.image': [`variants.${variantPrefix}`, `variants.${variantPrefix}-2x`],
         ...createImageVariantConfig(`${variantPrefix}`, 400, aspectRatio),
         ...createImageVariantConfig(`${variantPrefix}-2x`, 800, aspectRatio),

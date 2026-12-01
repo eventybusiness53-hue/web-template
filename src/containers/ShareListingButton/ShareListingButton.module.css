@@ -1,0 +1,25 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--colorLavenderBorder);
+  border-radius: 999px;
+  background: var(--colorWhite);
+  color: var(--colorInk);
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+  cursor: pointer;
+  transition: var(--transitionStyleButton);
+
+  &:hover {
+    border-color: var(--marketplaceColor);
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}

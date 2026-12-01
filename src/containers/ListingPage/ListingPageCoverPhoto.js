@@ -55,6 +55,7 @@ import SectionAuthorMaybe from './SectionAuthorMaybe';
 import SectionMapMaybe from './SectionMapMaybe';
 import SectionOfferMaybe from './SectionOfferMaybe';
 import ReplyTimeBadge from './ReplyTimeBadge';
+import ShareListingButton from '../ShareListingButton/ShareListingButton';
 import CustomListingFields from './CustomListingFields';
 import Notifications from './Notifications/Notifications';
 import ListingPageAccessWrapper from './ListingPageAccessWrapper';
@@ -303,6 +304,7 @@ export const ListingPageComponent = props => {
             {currentListing?.id?.uuid ? (
               <div className={css.saveRow}>
                 <ReplyTimeBadge author={currentListing.author} />
+                <ShareListingButton title={currentListing.attributes?.title} />
                 <SaveListingButton
                   listingId={currentListing.id.uuid}
                   listingTitle={currentListing.attributes?.title}

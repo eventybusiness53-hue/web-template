@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
+import classNames from 'classnames';
 import { connect } from 'react-redux';
 
 import { FormattedMessage, useIntl } from '../../util/reactIntl';
 import { isOfferExpired } from '../../util/offers';
 import { getListingsById } from '../../ducks/marketplaceData.duck';
 import { isScrollingDisabled } from '../../ducks/ui.duck';
+import { useConfiguration } from '../../context/configurationContext';
 
 import {
   H1,
@@ -19,6 +21,8 @@ import TopbarContainer from '../TopbarContainer/TopbarContainer';
 import FooterContainer from '../FooterContainer/FooterContainer';
 import SaveListingButton from '../SaveListingButton/SaveListingButton';
 
+import CompareTable from './CompareTable';
+
 import css from './SavedListingsPage.module.css';
 
 /**
@@ -31,6 +35,11 @@ import css from './SavedListingsPage.module.css';
 export const SavedListingsPageComponent = props => {
   const { listings, savedCount, fetchInProgress, fetchError, scrollingDisabled } = props;
   const intl = useIntl();
+  const config = useConfiguration();
+  const currency = config?.currency || 'AUD';
+  const [view, setView] = useState('cards');
+  const canCompare = listings.length >= 2;
+  const showCompare = canCompare && view === 'compare';
   const unavailable = Math.max(0, savedCount - listings.length);
 
   return (
@@ -75,7 +84,25 @@ export const SavedListingsPageComponent = props => {
             </div>
           ) : null}
 
-          {listings.length > 0 ? (
+          {canCompare ? (
+            <div className={css.viewSwitch} role="group">
+              {['cards', 'compare'].map(v => (
+                <button
+                  key={v}
+                  type="button"
+                  className={classNames(css.viewButton, { [css.viewSelected]: view === v })}
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                >
+                  <FormattedMessage id={`SavedListingsPage.view.${v}`} />
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {showCompare ? <CompareTable listings={listings} currency={currency} /> : null}
+
+          {listings.length > 0 && !showCompare ? (
             <ul className={css.grid}>
               {listings.map(l => (
                 <li key={l.id.uuid} className={css.item}>

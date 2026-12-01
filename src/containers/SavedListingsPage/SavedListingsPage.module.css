@@ -118,3 +118,30 @@
     text-decoration: none;
   }
 }
+
+/* Cards / Compare switch */
+.viewSwitch {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 20px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--colorLavender);
+}
+
+.viewButton {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--colorInk);
+  font-size: 14px;
+  font-weight: var(--fontWeightSemiBold);
+  cursor: pointer;
+}
+
+.viewSelected {
+  background: var(--colorWhite);
+  box-shadow: 0 2px 8px rgba(30, 21, 48, 0.12);
+}

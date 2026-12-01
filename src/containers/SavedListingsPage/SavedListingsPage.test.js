@@ -38,3 +38,15 @@ describe('SavedListingsPage', () => {
     expect(screen.getByText('SavedListingsPage.unavailable')).toBeInTheDocument();
   });
 });
+
+describe('CompareTable bestIndex', () => {
+  const { bestIndex } = require('./CompareTable');
+  it('finds a single best value', () => {
+    expect(bestIndex([300, 200, null], 'min')).toEqual(1);
+    expect(bestIndex([10, 30, 20], 'max')).toEqual(1);
+  });
+  it('has no best for ties or too few values', () => {
+    expect(bestIndex([200, 200], 'min')).toBeNull();
+    expect(bestIndex([200, null], 'min')).toBeNull();
+  });
+});
