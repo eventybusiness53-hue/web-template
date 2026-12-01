@@ -1,5 +1,8 @@
 {
   "AddressLinkMaybe.viewOnGoogleMaps": "Auf Google Maps ansehen",
+  "AuthenticationPage.benefit.compare": "Eine Anfrage an ähnliche Locations senden und Angebote vergleichen",
+  "AuthenticationPage.benefit.save": "Locations auf deine Merkliste setzen",
+  "AuthenticationPage.benefit.track": "Alle Anfragen und Antworten in einem Postfach",
   "AuthenticationPage.confirmSignupInfoText": "Bitte prüfe, dass deine Informationen korrekt sind.",
   "AuthenticationPage.confirmSignupWithIdpTitle": "Registriere mit {idp}",
   "AuthenticationPage.fixEmail": "Hoppla, Tippfehler in deiner E-Mail? {fixEmailLink}.",

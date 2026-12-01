@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import ReplyTimeBadge from '../ListingPage/ReplyTimeBadge';
 import { compose } from 'redux';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
@@ -261,6 +262,7 @@ export const MainContent = props => {
     intl,
     hideReviews,
     userTypeRoles,
+    profileUser,
   } = props;
 
   const hasListings = listings.length > 0;
@@ -293,6 +295,9 @@ export const MainContent = props => {
       <H2 as="h1" className={css.desktopHeading}>
         <FormattedMessage id="ProfilePage.desktopHeading" values={{ name: displayName }} />
       </H2>
+      <div className={css.replyTime}>
+        <ReplyTimeBadge author={profileUser} />
+      </div>
       {hasBio ? <p className={css.bio}>{bioWithLinks}</p> : null}
 
       {displayName ? (
@@ -477,6 +482,7 @@ export const ProfilePageComponent = props => {
         footer={<FooterContainer />}
       >
         <MainContent
+          profileUser={profileUser}
           bio={bio}
           displayName={displayName}
           userShowError={userShowError}

@@ -1,5 +1,8 @@
 {
   "AddressLinkMaybe.viewOnGoogleMaps": "View on Google Maps",
+  "AuthenticationPage.benefit.compare": "Send one enquiry to similar venues and compare offers",
+  "AuthenticationPage.benefit.save": "Save venues to a shortlist and come back to them",
+  "AuthenticationPage.benefit.track": "Keep every enquiry and venue reply in one inbox",
   "AuthenticationPage.confirmSignupInfoText": "Please check that your information is correct.",
   "AuthenticationPage.confirmSignupWithIdpTitle": "Sign up with {idp}",
   "AuthenticationPage.fixEmail": "Is there an error in your email? {fixEmailLink}.",

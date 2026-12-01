@@ -334,3 +334,12 @@
     margin-bottom: 24px;
   }
 }
+
+/* QuickVenue: venue reply time under the name */
+.replyTime {
+  margin: 0 0 16px;
+
+  &:empty {
+    display: none;
+  }
+}

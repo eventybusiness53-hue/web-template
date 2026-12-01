@@ -1,5 +1,8 @@
 {
   "AddressLinkMaybe.viewOnGoogleMaps": "Ver en Google Maps",
+  "AuthenticationPage.benefit.compare": "Envía una consulta a locales similares y compara ofertas",
+  "AuthenticationPage.benefit.save": "Guarda locales en tu lista para volver a ellos",
+  "AuthenticationPage.benefit.track": "Todas tus consultas y respuestas en una bandeja",
   "AuthenticationPage.confirmSignupInfoText": "Por favor, verifica que tu información sea correcta.",
   "AuthenticationPage.confirmSignupWithIdpTitle": "Regístrate con {idp}",
   "AuthenticationPage.fixEmail": "¿Usaste un correo equivocado? {fixEmailLink}.",

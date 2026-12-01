@@ -374,6 +374,28 @@ export const AuthenticationPageComponent = props => {
                 signupError={signupError}
               />
 
+              {!showLoginForm ? (
+                <ul className={css.benefits}>
+                  {['save', 'track', 'compare'].map(key => (
+                    <li key={key} className={css.benefit}>
+                      <span className={css.benefitIcon} aria-hidden="true">
+                        <svg width="12" height="12" viewBox="0 0 12 12">
+                          <path
+                            d="M2 6.5l2.5 2.5L10 3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </span>
+                      <FormattedMessage id={`AuthenticationPage.benefit.${key}`} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
               {showLoginForm ? (
                 <LoginForm
                   className={css.loginForm}

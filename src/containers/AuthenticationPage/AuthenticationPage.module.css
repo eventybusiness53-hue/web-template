@@ -254,3 +254,37 @@
 
 .confirmInfoText {
 }
+
+/* QuickVenue: what a guest gets from an account */
+.benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 24px;
+  padding: 14px 16px;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--colorLavender, #f1ecff);
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--colorInk, #1e1530);
+}
+
+.benefitIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--marketplaceColor);
+  color: var(--colorWhite);
+}
