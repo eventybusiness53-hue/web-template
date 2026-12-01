@@ -1,4 +1,4 @@
-import { parseIsoDate, toIsoDate } from '../../util/offers';
+import { isOfferExpired, parseIsoDate, toIsoDate } from '../../util/offers';
 import { groupListingsByOfferDate } from '../VenueCalendarPage/VenueCalendarPage.helpers';
 
 // Fridays, Saturdays and Sundays
@@ -85,6 +85,9 @@ export const summariseDashboard = ({ listings, enquiries, todayIso }) => {
   const { byDate } = groupListingsByOfferDate(listings);
   const liveOffers = upcomingLiveOffers(listings, todayIso);
   return {
+    pastLiveOffers: (listings || []).filter(
+      l => l?.attributes?.state === 'published' && isOfferExpired(l, todayIso)
+    ),
     needsReply: enquiriesNeedingReply(enquiries),
     liveOffers,
     quietDates: findQuietDates(byDate, todayIso),

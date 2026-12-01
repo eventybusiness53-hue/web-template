@@ -5,6 +5,7 @@ import classNames from 'classnames';
 import { useConfiguration } from '../../../../context/configurationContext';
 import { lazyLoadWithDimensions } from '../../../../util/uiHelpers';
 import { FormattedMessage } from '../../../../util/reactIntl';
+import { withoutExpiredOffers } from '../../../../util/offers';
 import { pickFieldOptions } from '../../PageBuilder.helpers';
 
 // Import shared components
@@ -247,7 +248,10 @@ const SectionListings = props => {
   } = featuredListings;
 
   const listingIds = featuredListingData?.[sectionId]?.listingIds;
-  const listingEntities = listingIds ? getListingEntitiesById(listingIds) : [];
+  // QuickVenue: date offers whose date has passed are not featured
+  const listingEntities = listingIds
+    ? withoutExpiredOffers(getListingEntitiesById(listingIds))
+    : [];
 
   const fetched = featuredListingData?.[sectionId]?.fetched || false;
   const inProgress = featuredListingData?.[sectionId]?.inProgress;

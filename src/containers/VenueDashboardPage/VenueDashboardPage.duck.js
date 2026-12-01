@@ -77,6 +77,29 @@ export const fetchDashboardData = createAsyncThunk(
     )
 );
 
+/**
+ * Close the given listings one after another (their offer dates have passed), then
+ * reload the dashboard so the counts are fresh.
+ *
+ * @param {Array<Object>} listingIds UUID objects
+ */
+export const closePastOffers = createAsyncThunk(
+  'app/VenueDashboardPage/closePastOffers',
+  async (listingIds, { extra: sdk, dispatch, rejectWithValue }) => {
+    try {
+      for (const id of listingIds) {
+        // Sequential on purpose: keeps well under API rate limits for venues with many offers
+        // eslint-disable-next-line no-await-in-loop
+        await sdk.ownListings.close({ id });
+      }
+      await dispatch(fetchDashboardData());
+      return listingIds.length;
+    } catch (e) {
+      return rejectWithValue(storableError(e));
+    }
+  }
+);
+
 // ================ Slice ================ //
 
 const venueDashboardPageSlice = createSlice({
@@ -88,6 +111,8 @@ const venueDashboardPageSlice = createSlice({
     fetchInProgress: false,
     listingsError: null,
     enquiriesError: null,
+    closeInProgress: false,
+    closeError: null,
   },
   reducers: {},
   extraReducers: builder => {
@@ -111,6 +136,18 @@ const venueDashboardPageSlice = createSlice({
           state.enquiriesError = enquiries.error;
         }
         state.fetchInProgress = false;
+      });
+    builder
+      .addCase(closePastOffers.pending, state => {
+        state.closeInProgress = true;
+        state.closeError = null;
+      })
+      .addCase(closePastOffers.fulfilled, state => {
+        state.closeInProgress = false;
+      })
+      .addCase(closePastOffers.rejected, (state, action) => {
+        state.closeInProgress = false;
+        state.closeError = action.payload || null;
       });
   },
 });

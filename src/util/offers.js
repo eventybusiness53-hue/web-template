@@ -97,3 +97,35 @@ export const formatWholeDollars = (value, currency = 'AUD') =>
     currency,
     maximumFractionDigits: 0,
   }).format(value);
+
+/**
+ * Today's date in the visitor's own time zone, as YYYY-MM-DD.
+ *
+ * @param {Date} now
+ * @returns {string}
+ */
+export const todayIsoDate = (now = new Date()) =>
+  toIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
+
+/**
+ * True when the listing is a date offer whose date is before today. Listings without a
+ * YYYY-MM-DD offer date (plain venue profiles) never count as expired.
+ *
+ * @param {Object} listing API entity
+ * @param {string} todayIso YYYY-MM-DD
+ * @returns {boolean}
+ */
+export const isOfferExpired = (listing, todayIso = todayIsoDate()) => {
+  const parts = parseIsoDate(listing?.attributes?.publicData?.offer_date);
+  return parts ? toIsoDate(parts.year, parts.month, parts.day) < todayIso : false;
+};
+
+/**
+ * Remove expired date offers from a list of listings, keeping everything else in order.
+ *
+ * @param {Array<Object>} listings
+ * @param {string} todayIso YYYY-MM-DD
+ * @returns {Array<Object>}
+ */
+export const withoutExpiredOffers = (listings, todayIso = todayIsoDate()) =>
+  (listings || []).filter(l => !isOfferExpired(l, todayIso));

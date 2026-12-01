@@ -27,4 +27,12 @@ describe('SectionOfferMaybe', () => {
     const { container } = render(<SectionOfferMaybe listing={listing({})} />);
     expect(container).toBeEmptyDOMElement();
   });
+
+  it('shows an ended notice for a past offer date', () => {
+    render(
+      <SectionOfferMaybe listing={listing({ offer_date: '2001-01-05', standard_price: 140 })} />
+    );
+    expect(screen.getByText('SectionOfferMaybe.expiredTitle')).toBeInTheDocument();
+    expect(screen.queryByText('SectionOfferMaybe.save')).not.toBeInTheDocument();
+  });
 });

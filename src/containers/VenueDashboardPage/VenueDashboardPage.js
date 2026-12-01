@@ -27,7 +27,7 @@ import { getStateData } from '../InboxPage/InboxPage.stateData';
 import { localTodayIso } from '../VenueCalendarPage/VenueCalendarPage.helpers';
 
 import { summariseDashboard, QUIET_DATE_WINDOW_DAYS } from './VenueDashboardPage.helpers';
-import { getDashboardListings } from './VenueDashboardPage.duck';
+import { closePastOffers, getDashboardListings } from './VenueDashboardPage.duck';
 
 import css from './VenueDashboardPage.module.css';
 
@@ -63,6 +63,9 @@ export const VenueDashboardPageComponent = props => {
     listingsError,
     enquiriesError,
     scrollingDisabled,
+    closeInProgress,
+    closeError,
+    onClosePastOffers,
   } = props;
   const intl = useIntl();
 
@@ -85,7 +88,7 @@ export const VenueDashboardPageComponent = props => {
     })
     .filter(Boolean);
 
-  const { needsReply, liveOffers, quietDates, hasListings } = summariseDashboard({
+  const { pastLiveOffers, needsReply, liveOffers, quietDates, hasListings } = summariseDashboard({
     listings,
     enquiries,
     todayIso,
@@ -133,6 +136,36 @@ export const VenueDashboardPageComponent = props => {
           {fetchInProgress && listings.length === 0 ? (
             <div className={css.loading}>
               <IconSpinner />
+            </div>
+          ) : null}
+
+          {pastLiveOffers.length > 0 ? (
+            <div className={css.pastOffers} role="status">
+              <p className={css.pastOffersText}>
+                <FormattedMessage
+                  id="VenueDashboardPage.pastOffers"
+                  values={{ count: pastLiveOffers.length }}
+                />
+              </p>
+              <button
+                type="button"
+                className={css.pastOffersButton}
+                disabled={closeInProgress}
+                onClick={() => onClosePastOffers(pastLiveOffers.map(l => l.id))}
+              >
+                <FormattedMessage
+                  id={
+                    closeInProgress
+                      ? 'VenueDashboardPage.closing'
+                      : 'VenueDashboardPage.closePastOffers'
+                  }
+                />
+              </button>
+              {closeError ? (
+                <p className={css.error} role="alert">
+                  <FormattedMessage id="VenueDashboardPage.closeError" />
+                </p>
+              ) : null}
             </div>
           ) : null}
 
@@ -338,6 +371,8 @@ const mapStateToProps = state => {
     fetchInProgress,
     listingsError,
     enquiriesError,
+    closeInProgress,
+    closeError,
   } = state.VenueDashboardPage;
   const transactions = getMarketplaceEntities(
     state,
@@ -350,10 +385,19 @@ const mapStateToProps = state => {
     fetchInProgress,
     listingsError,
     enquiriesError,
+    closeInProgress,
+    closeError,
     scrollingDisabled: isScrollingDisabled(state),
   };
 };
 
-const VenueDashboardPage = connect(mapStateToProps)(VenueDashboardPageComponent);
+const mapDispatchToProps = dispatch => ({
+  onClosePastOffers: ids => dispatch(closePastOffers(ids)),
+});
+
+const VenueDashboardPage = connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(VenueDashboardPageComponent);
 
 export default VenueDashboardPage;

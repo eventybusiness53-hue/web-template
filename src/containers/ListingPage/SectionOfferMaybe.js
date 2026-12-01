@@ -2,7 +2,7 @@ import React from 'react';
 
 import { FormattedMessage, useIntl } from '../../util/reactIntl';
 import { formatMoney } from '../../util/currency';
-import { getOfferDetails, formatWholeDollars } from '../../util/offers';
+import { getOfferDetails, formatWholeDollars, isOfferExpired } from '../../util/offers';
 
 import css from './SectionOfferMaybe.module.css';
 
@@ -25,6 +25,19 @@ const SectionOfferMaybe = props => {
 
   if (!offerDate && !savingPercent) {
     return null;
+  }
+
+  if (isOfferExpired(listing)) {
+    return (
+      <section className={css.rootExpired} aria-labelledby="offer-heading">
+        <h2 id="offer-heading" className={css.label}>
+          <FormattedMessage id="SectionOfferMaybe.expiredTitle" />
+        </h2>
+        <p className={css.note}>
+          <FormattedMessage id="SectionOfferMaybe.expiredNote" values={{ date: offerDate }} />
+        </p>
+      </section>
+    );
   }
 
   const currency = price?.currency || 'AUD';

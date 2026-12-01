@@ -358,3 +358,44 @@
     text-decoration: none;
   }
 }
+
+/* ---------- past offers still live ---------- */
+
+.pastOffers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: var(--borderRadiusLarge);
+  background: #fff7ed;
+  border: 1.5px solid #fdba74;
+}
+
+.pastOffersText {
+  flex: 1 1 320px;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #7c2d12;
+}
+
+.pastOffersButton {
+  flex: none;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorInk);
+  color: var(--colorWhite);
+  font-size: 15px;
+  font-weight: var(--fontWeightSemiBold);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}

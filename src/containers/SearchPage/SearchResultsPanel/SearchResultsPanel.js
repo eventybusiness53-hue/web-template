@@ -2,6 +2,8 @@ import React from 'react';
 import classNames from 'classnames';
 
 import { propTypes } from '../../../util/types';
+import { withoutExpiredOffers } from '../../../util/offers';
+
 import { ListingCard, PaginationLinks } from '../../../components';
 
 import css from './SearchResultsPanel.module.css';
@@ -75,7 +77,8 @@ const SearchResultsPanel = props => {
   return (
     <div className={classes}>
       <ul className={isMapVariant ? css.listingCardsMapVariant : css.listingCards}>
-        {listings.map(l => (
+        {/* QuickVenue: date offers whose date has passed are not shown */}
+        {withoutExpiredOffers(listings).map(l => (
           <li key={l.id.uuid} className={css.resultItem}>
             <ListingCard
               className={css.listingCard}

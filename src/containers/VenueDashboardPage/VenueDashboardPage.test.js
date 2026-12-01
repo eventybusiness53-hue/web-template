@@ -18,6 +18,9 @@ const baseProps = {
   listingsError: null,
   enquiriesError: null,
   scrollingDisabled: false,
+  closeInProgress: false,
+  closeError: null,
+  onClosePastOffers: jest.fn(),
 };
 
 describe('VenueDashboardPage', () => {
@@ -51,5 +54,26 @@ describe('VenueDashboardPage', () => {
     );
     expect(screen.getByText('VenueDashboardPage.enquiriesError')).toBeInTheDocument();
     expect(screen.getByText('VenueDashboardPage.liveOffersTitle')).toBeInTheDocument();
+  });
+
+  it('offers to close published offers whose date has passed', async () => {
+    const past = createOwnListing('past-1', {
+      title: 'Old offer',
+      state: 'published',
+      price: new Money(9800, 'USD'),
+      publicData: { offer_date: '2001-01-05' },
+    });
+    const onClosePastOffers = jest.fn();
+    render(
+      <VenueDashboardPageComponent
+        {...baseProps}
+        listings={[past]}
+        onClosePastOffers={onClosePastOffers}
+      />
+    );
+    await testingLibrary.userEvent.click(
+      screen.getByRole('button', { name: 'VenueDashboardPage.closePastOffers' })
+    );
+    expect(onClosePastOffers).toHaveBeenCalledWith([past.id]);
   });
 });

@@ -449,6 +449,9 @@ export const loadData = (params, search, config) => (dispatch, getState, sdk) =>
         'publicData.shippingEnabled',
         'publicData.priceVariationsEnabled',
         'publicData.priceVariants',
+        // QuickVenue date offers: shown on cards, and past offers are hidden
+        'publicData.offer_date',
+        'publicData.standard_price',
       ],
       'fields.user': ['profile.displayName', 'profile.abbreviatedName'],
       'fields.image': [

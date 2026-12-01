@@ -39,3 +39,23 @@ describe('offer dates', () => {
     expect(toIsoDate(2027, 3, 5)).toBe('2027-03-05');
   });
 });
+
+describe('expired offers', () => {
+  const { isOfferExpired, withoutExpiredOffers } = require('./offers');
+  const l = (id, offer_date) => ({ id, attributes: { publicData: { offer_date } } });
+
+  it('treats only past ISO offer dates as expired', () => {
+    expect(isOfferExpired(l('a', '2027-02-28'), '2027-03-01')).toBe(true);
+    expect(isOfferExpired(l('b', '2027-03-01'), '2027-03-01')).toBe(false);
+    expect(isOfferExpired(l('c', 'Sun 22 Feb'), '2027-03-01')).toBe(false);
+    expect(isOfferExpired(l('d'), '2027-03-01')).toBe(false);
+  });
+
+  it('filters expired offers and keeps venues without offers', () => {
+    const result = withoutExpiredOffers(
+      [l('past', '2027-01-01'), l('plain'), l('soon', '2027-04-01')],
+      '2027-03-01'
+    );
+    expect(result.map(x => x.id)).toEqual(['plain', 'soon']);
+  });
+});

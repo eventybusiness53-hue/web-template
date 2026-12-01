@@ -8,6 +8,24 @@
   border-radius: var(--borderRadiusLarge);
 }
 
+.rootExpired {
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  background: var(--colorGrey50);
+  border: 1px solid var(--colorGrey100);
+  border-radius: var(--borderRadiusLarge);
+
+  & .label {
+    color: var(--colorGrey700);
+  }
+
+  & .note {
+    margin-top: 8px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
 .header {
   display: flex;
   align-items: center;

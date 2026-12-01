@@ -67,6 +67,8 @@ const fetchFeaturedListingsPayloadCreator = async (arg, thunkAPI) => {
           'publicData.shippingEnabled',
           'publicData.priceVariationsEnabled',
           'publicData.priceVariants',
+          'publicData.offer_date',
+          'publicData.standard_price',
         ],
         'fields.image': [
           'variants.listing-card',
