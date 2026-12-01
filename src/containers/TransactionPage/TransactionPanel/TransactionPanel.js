@@ -85,6 +85,7 @@ const allowShowingExtraInfo = (showExtraInfo, transactionPartyInfo) => {
  * @param {propTypes.error} props.fetchMessagesError - The fetch messages error
  * @param {Function} props.onOpenDisputeModal - The on open dispute modal function
  * @param {React.ReactNode} props.sendMessageForm - Pre-rendered SendMessageForm (or null when messaging is not allowed)
+ * @param {React.ReactNode} [props.afterConversation] - QuickVenue: extra content under the conversation
  * @param {stateDataShape} props.stateData - The state data
  * @param {boolean} props.showBookingLocation - Whether the booking location is shown
  * @param {React.ReactNode} props.activityFeed - The activity feed
@@ -130,6 +131,7 @@ export class TransactionPanelComponent extends Component {
       hasViewingRights,
       transactionFieldsComponent,
       sendMessageForm,
+      afterConversation,
     } = this.props;
 
     const hasTransitions = transitions.length > 0;
@@ -290,6 +292,7 @@ export class TransactionPanelComponent extends Component {
                 <FormattedMessage id="TransactionPanel.sendingMessageNotAllowed" />
               </div>
             )}
+            {afterConversation || null}
 
             {stateData.showActionButtons ? (
               <>

@@ -74,6 +74,15 @@ import RequestChangesModal from './RequestChangesModal/RequestChangesModal';
 import MakeCounterOfferModal from './MakeCounterOfferModal/MakeCounterOfferModal';
 import SendMessageForm from './SendMessageForm/SendMessageForm';
 import TransactionPanel from './TransactionPanel/TransactionPanel';
+import SimilarVenuesEnquiry from '../SimilarVenuesEnquiry/SimilarVenuesEnquiry';
+
+// QuickVenue: offer "Ask similar venues too" only while the enquiry is fresh
+const SIMILAR_VENUES_DAYS = 14;
+const isRecentEnquiry = transaction => {
+  const createdAt = transaction?.attributes?.createdAt;
+  const time = createdAt ? new Date(createdAt).getTime() : NaN;
+  return Number.isFinite(time) && Date.now() - time < SIMILAR_VENUES_DAYS * 24 * 60 * 60 * 1000;
+};
 
 import {
   makeTransition,
@@ -860,6 +869,19 @@ export const TransactionPageComponent = props => {
       showBookingLocation={showBookingLocation}
       hasViewingRights={hasViewingRights}
       showListingImage={showListingImage}
+      afterConversation={
+        isCustomerRole &&
+        processName === INQUIRY_PROCESS_NAME &&
+        listing?.id &&
+        isRecentEnquiry(transaction) ? (
+          <SimilarVenuesEnquiry
+            listing={listing}
+            provider={provider}
+            protectedData={transaction?.attributes?.protectedData}
+            config={config}
+          />
+        ) : null
+      }
       sendMessageForm={
         showSendMessageForm ? (
           <SendMessageForm

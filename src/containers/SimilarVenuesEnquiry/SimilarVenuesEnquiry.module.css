@@ -1,0 +1,136 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  margin: 32px 24px 0;
+  padding: 20px 24px 24px;
+  border-radius: var(--borderRadiusLarge, 16px);
+  background-color: var(--colorLavender, #f1ecff);
+  border: 1px solid var(--colorLavenderBorder, #ddd2ff);
+
+  @media (--viewportMedium) {
+    margin: 40px 0 0;
+  }
+}
+
+.heading {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fontFamilyDisplay, inherit);
+  font-size: 22px;
+  line-height: 30px;
+  color: var(--colorInk, #1e1530);
+}
+
+.intro {
+  margin: 4px 0 16px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--colorGrey700);
+}
+
+.list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--colorWhite);
+  border-radius: 12px;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--marketplaceColor);
+  cursor: pointer;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--colorGrey100);
+}
+
+.thumbImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rowMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--colorInk, #1e1530);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowSub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--colorGrey700);
+}
+
+.dateChip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--colorOfferSubtle, #fff1e8);
+  color: var(--colorOfferInk, #9a3c0c);
+  font-size: 13px;
+  font-weight: var(--fontWeightSemiBold);
+}
+
+.viewLink {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: var(--fontWeightSemiBold);
+}
+
+.button {
+  width: 100%;
+
+  @media (--viewportMedium) {
+    width: auto;
+    padding: 0 28px;
+  }
+}
+
+.sentRow {
+  font-weight: var(--fontWeightSemiBold);
+}
+
+.error {
+  margin: 0;
+  color: var(--colorFail);
+}
