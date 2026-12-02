@@ -11,15 +11,17 @@ describe('withQuickVenueSections', () => {
     };
     const result = withQuickVenueSections(data);
     expect(result.sections.map(s => s.sectionType)).toEqual([
+      'quickvenueCategories',
       'quickvenueHero',
       'quickvenueUpcomingOffers',
+      'quickvenueOffersGrid',
       'quickvenueOccasions',
       'listings',
       'quickvenueHowItWorks',
       'columns',
       'quickvenueVenueOwners',
     ]);
-    expect(result.sections[0].title).toEqual({ content: 'Hi' });
+    expect(result.sections[1].title).toEqual({ content: 'Hi' });
   });
 
   it('prepends the hero when Console has none and respects existing section IDs', () => {
@@ -31,8 +33,10 @@ describe('withQuickVenueSections', () => {
     };
     const types = withQuickVenueSections(data).sections.map(s => s.sectionType);
     expect(types).toEqual([
+      'quickvenueCategories',
       'quickvenueHero',
       'quickvenueUpcomingOffers',
+      'quickvenueOffersGrid',
       'quickvenueOccasions',
       'columns',
       'features',

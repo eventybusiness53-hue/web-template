@@ -1,17 +1,17 @@
 @import '../../../styles/customMediaQueries.css';
 
 .root {
-  padding: 48px 0 24px;
-  background: var(--colorIvory);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 40px 24px 0;
 
   @media (--viewportMedium) {
-    padding: 72px 0 32px;
+    padding: 56px 40px 0;
   }
-}
 
-.inner {
-  max-width: 1280px;
-  margin: 0 auto;
+  @media (--viewportLarge) {
+    padding: 64px 80px 0;
+  }
 }
 
 .header {
@@ -19,123 +19,138 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 24px;
-
-  @media (--viewportMedium) {
-    padding: 0 32px;
-  }
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 8px;
-  padding: 0;
-  font-size: 13px;
-  font-weight: var(--fontWeightBold);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--colorOfferInk);
-}
-
-/* A small live dot: offers are time-limited */
-.pulse {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--colorOffer);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -4px;
-    border-radius: 50%;
-    border: 2px solid var(--colorOffer);
-    opacity: 0;
-    animation: pulse 2s ease-out infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &::after {
-      animation: none;
-    }
-  }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.8;
-  }
-  100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
+  margin-bottom: 20px;
 }
 
 .title {
   margin: 0;
   padding: 0;
-  font-family: var(--fontFamilyDisplay);
-  font-size: 30px;
-  line-height: 36px;
-  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: var(--fontWeightBold);
+  letter-spacing: -0.015em;
   color: var(--colorInk);
 
   @media (--viewportMedium) {
-    font-size: 40px;
-    line-height: 46px;
+    font-size: 26px;
+    line-height: 32px;
   }
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--colorInkMuted);
 }
 
 .seeAll {
   flex-shrink: 0;
+  font-size: 15px;
   font-weight: var(--fontWeightSemiBold);
+  color: var(--colorInk);
+  text-decoration: underline;
   white-space: nowrap;
 }
 
+/* Last-minute: scrolling row on phones, five across on desktop */
 .row {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 80%;
+  grid-auto-columns: 70%;
   gap: 16px;
-  margin: 24px 0 0;
-  padding: 4px 24px 24px;
+  margin: 0 -24px;
+  padding: 0 24px 4px;
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 24px;
-  scrollbar-width: thin;
-  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   @media (--viewportMedium) {
-    grid-auto-columns: 300px;
+    grid-auto-columns: 40%;
+    margin: 0 -40px;
+    padding: 0 40px 4px;
+  }
+
+  @media (--viewportLarge) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
-    padding: 4px 32px 28px;
-    scroll-padding: 0 32px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
   }
 }
 
 .item {
-  scroll-snap-align: start;
+  position: relative;
   min-width: 0;
+  scroll-snap-align: start;
 }
 
 .countdown {
-  display: inline-block;
-  margin: 0 0 8px;
-  padding: 3px 10px;
+  position: absolute;
+  z-index: 3;
+  top: 46px;
+  left: 12px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--colorInk);
-  color: var(--colorWhite);
+  background: var(--colorWhite);
+  color: var(--colorInk);
   font-size: 12px;
   line-height: 16px;
   font-weight: var(--fontWeightBold);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
 }
 
 .soon {
-  background: var(--colorOffer);
+  background: var(--colorInk);
   color: var(--colorWhite);
+}
+
+/* Offers grid */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 24px;
+  row-gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (--viewportSmall) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (--viewportLarge) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 40px;
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}
+
+.moreButton {
+  padding: 13px 24px;
+  border: 1px solid var(--colorInk);
+  border-radius: 8px;
+  color: var(--colorInk);
+  font-weight: var(--fontWeightSemiBold);
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #f7f7f7;
+    text-decoration: none;
+  }
 }
