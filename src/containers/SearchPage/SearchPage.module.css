@@ -322,3 +322,13 @@
 .mapRoot {
   background-color: var(--colorGrey100);
 }
+
+/* QuickVenue: category bar at the top of the results column */
+.categoryBar {
+  margin: 0 0 8px;
+  padding: 0 24px;
+
+  @media (--viewportLarge) {
+    padding: 0 36px;
+  }
+}

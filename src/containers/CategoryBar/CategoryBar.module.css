@@ -1,0 +1,79 @@
+@import '../../styles/customMediaQueries.css';
+
+.root {
+  border-bottom: 1px solid #ebebeb;
+  background: var(--colorWhite);
+}
+
+.list {
+  display: flex;
+  gap: 28px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 24px;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (--viewportMedium) {
+    gap: 40px;
+    padding: 0 40px;
+  }
+
+  @media (--viewportLarge) {
+    padding: 0 80px;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--colorInkMuted);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--fontWeightSemiBold);
+  white-space: nowrap;
+  opacity: 0.85;
+  transition: color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+
+  &:hover {
+    color: var(--colorInk);
+    border-bottom-color: #dddddd;
+    text-decoration: none;
+    opacity: 1;
+  }
+}
+
+.active {
+  color: var(--colorInk);
+  border-bottom-color: var(--colorInk);
+  opacity: 1;
+
+  &:hover {
+    border-bottom-color: var(--colorInk);
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.compact .list {
+  max-width: none;
+  padding: 0;
+  gap: 28px;
+}

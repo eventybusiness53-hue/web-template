@@ -25,6 +25,7 @@ import FilterComponent from './FilterComponent';
 import MainPanelHeader from './MainPanelHeader/MainPanelHeader';
 import OffersOnlyToggle from './OffersOnlyToggle/OffersOnlyToggle';
 import OfferMonthChips from './OfferMonthChips/OfferMonthChips';
+import CategoryBar from '../CategoryBar/CategoryBar';
 import SearchFiltersMobile from './SearchFiltersMobile/SearchFiltersMobile';
 import SortBy from './SortBy/SortBy';
 import SearchResultsPanel from './SearchResultsPanel/SearchResultsPanel';
@@ -255,6 +256,7 @@ export class SearchPageComponent extends Component {
 
           <div id="main-content" className={css.layoutWrapperMain} role="main">
             <div className={css.searchResultContainer}>
+              <CategoryBar onSearchPage compact className={css.categoryBar} />
               <SearchFiltersMobile
                 className={css.searchFiltersMobileList}
                 urlQueryParams={validQueryParams}

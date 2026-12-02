@@ -31,6 +31,7 @@ import SearchMap from './SearchMap/SearchMap';
 import MainPanelHeader from './MainPanelHeader/MainPanelHeader';
 import OffersOnlyToggle from './OffersOnlyToggle/OffersOnlyToggle';
 import OfferMonthChips from './OfferMonthChips/OfferMonthChips';
+import CategoryBar from '../CategoryBar/CategoryBar';
 import SearchFiltersSecondary from './SearchFiltersSecondary/SearchFiltersSecondary';
 import SearchFiltersPrimary from './SearchFiltersPrimary/SearchFiltersPrimary';
 import SearchFiltersMobile from './SearchFiltersMobile/SearchFiltersMobile';
@@ -328,6 +329,7 @@ export class SearchPageComponent extends Component {
         <TopbarContainer rootClassName={topbarClasses} currentSearchParams={validQueryParams} />
         <div id="main-content" className={css.container} role="main">
           <div className={css.searchResultContainer}>
+            <CategoryBar onSearchPage compact className={css.categoryBar} />
             <SearchFiltersMobile
               className={css.searchFiltersMobileMap}
               urlQueryParams={validQueryParams}

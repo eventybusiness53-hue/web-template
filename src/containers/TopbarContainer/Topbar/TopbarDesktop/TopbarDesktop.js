@@ -72,6 +72,15 @@ const ProfileMenu = ({ currentPage, currentUser, onLogout, showManageListingsLin
         isOpenClassName={css.profileMenuIsOpen}
         ariaLabel={intl.formatMessage({ id: 'TopbarDesktop.screenreader.profileMenu' })}
       >
+        <svg className={css.menuIcon} viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M2 4h12M2 8h12M2 12h12"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            fill="none"
+          />
+        </svg>
         <Avatar className={css.avatar} user={currentUser} disableProfileLink />
       </MenuLabel>
       <MenuContent className={css.profileMenuContent}>
