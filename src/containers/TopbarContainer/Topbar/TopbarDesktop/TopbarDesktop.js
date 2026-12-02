@@ -117,6 +117,15 @@ const ProfileMenu = ({ currentPage, currentUser, onLogout, showManageListingsLin
             </NamedLink>
           </MenuItem>
         ) : null}
+        <MenuItem key="MyEventsPage">
+          <NamedLink
+            className={classNames(css.menuLink, currentPageClass('MyEventsPage'))}
+            name="MyEventsPage"
+          >
+            <span className={css.menuItemBorder} />
+            <FormattedMessage id="TopbarDesktop.myEventsLink" />
+          </NamedLink>
+        </MenuItem>
         <MenuItem key="SavedListingsPage">
           <NamedLink
             className={classNames(css.menuLink, currentPageClass('SavedListingsPage'))}

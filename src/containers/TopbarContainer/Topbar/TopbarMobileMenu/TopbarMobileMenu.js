@@ -199,6 +199,11 @@ const TopbarMobileMenu = props => {
           {manageListingsLinkMaybe}
           {venueDashboardLinkMaybe}
           {venueCalendarLinkMaybe}
+          <li className={classNames(css.navigationLink, currentPageClass('MyEventsPage'))}>
+            <NamedLink name="MyEventsPage">
+              <FormattedMessage id="TopbarMobileMenu.myEventsLink" />
+            </NamedLink>
+          </li>
           <li className={classNames(css.navigationLink, currentPageClass('SavedListingsPage'))}>
             <NamedLink name="SavedListingsPage">
               <FormattedMessage id="TopbarMobileMenu.savedListingsLink" />

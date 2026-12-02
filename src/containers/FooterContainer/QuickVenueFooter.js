@@ -15,7 +15,7 @@ const GUEST_LINKS = [
   { id: 'celebrations', name: 'SearchPage', search: '?pub_categoryLevel1=celebration' },
   { id: 'work', name: 'SearchPage', search: '?pub_categoryLevel1=corporate' },
   { id: 'saved', name: 'SavedListingsPage' },
-  { id: 'enquiries', name: 'InboxPage', params: { tab: 'orders' } },
+  { id: 'enquiries', name: 'MyEventsPage' },
 ];
 
 const AREAS = ['Sydney CBD', 'Inner West', 'Eastern Suburbs', 'Northern Beaches', 'Parramatta'];

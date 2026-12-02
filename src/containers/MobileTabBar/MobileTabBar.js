@@ -16,8 +16,7 @@ const TABS = [
   },
   {
     key: 'enquiries',
-    name: 'InboxPage',
-    params: { tab: 'orders' },
+    name: 'MyEventsPage',
     icon: 'M4 5h16v11H8l-4 4z',
   },
   {

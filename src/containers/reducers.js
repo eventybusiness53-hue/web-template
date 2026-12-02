@@ -10,6 +10,7 @@ import InboxPage from './InboxPage/InboxPage.duck';
 import ListingPage from './ListingPage/ListingPage.duck';
 import MakeOfferPage from './MakeOfferPage/MakeOfferPage.duck';
 import ManageListingsPage from './ManageListingsPage/ManageListingsPage.duck';
+import MyEventsPage from './MyEventsPage/MyEventsPage.duck';
 import SavedListingsPage from './SavedListingsPage/SavedListingsPage.duck';
 import VenueCalendarPage from './VenueCalendarPage/VenueCalendarPage.duck';
 import VenueDashboardPage from './VenueDashboardPage/VenueDashboardPage.duck';
@@ -34,6 +35,7 @@ export {
   ListingPage,
   MakeOfferPage,
   ManageListingsPage,
+  MyEventsPage,
   SavedListingsPage,
   VenueCalendarPage,
   VenueDashboardPage,
