@@ -188,24 +188,13 @@ export const ListingCard = props => {
             setActivePropsMaybe={setActivePropsMaybe}
           />
         )}
-        {offerDate ? <span className={css.offerDate}>{offerDate}</span> : null}
         {savingPercent ? (
-          <span className={classNames(css.savingBadge, { [css.savingBadgeShifted]: !!actionSlot })}>
-            Save {savingPercent}%
+          <span className={css.savingBadge}>
+            {intl.formatMessage({ id: 'OrderPanel.offerSaving' }, { percent: savingPercent })}
           </span>
         ) : null}
       </div>
       <div className={css.info}>
-        {showPrice ? (
-          <div className={css.price} title={priceTooltip}>
-            {standardPrice ? (
-              <span className={css.standardPrice}>
-                {formatWholeDollars(standardPrice, currency)}
-              </span>
-            ) : null}
-            {priceMessage}
-          </div>
-        ) : null}
         <div className={css.mainInfo}>
           {showListingImage && (
             <div className={classNames(css.title, { [css.lightText]: darkMode })}>
@@ -217,7 +206,18 @@ export const ListingCard = props => {
               {authorName}
             </div>
           ) : null}
+          {offerDate ? <div className={css.offerDate}>{offerDate}</div> : null}
         </div>
+        {showPrice ? (
+          <div className={css.price} title={priceTooltip}>
+            {standardPrice ? (
+              <span className={css.standardPrice}>
+                {formatWholeDollars(standardPrice, currency)}
+              </span>
+            ) : null}
+            {priceMessage}
+          </div>
+        ) : null}
       </div>
     </NamedLink>
   );

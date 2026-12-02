@@ -17,16 +17,30 @@
   }
 }
 
-/* round button over a card photo */
+/* heart over a card photo: translucent fill, white outline */
 .overlay {
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 6px 16px -8px rgba(30, 21, 48, 0.5);
+  background: transparent;
+
+  & .icon {
+    width: 26px;
+    height: 26px;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+  }
+
+  & .heartOutline {
+    fill: rgba(0, 0, 0, 0.45);
+    stroke: var(--colorWhite);
+  }
+
+  & .heartFilled {
+    stroke: var(--colorWhite);
+  }
 
   &:hover {
-    transform: scale(1.06);
+    transform: scale(1.08);
   }
 }
 
@@ -34,15 +48,16 @@
 .inline {
   min-height: 44px;
   padding: 0 16px;
-  border: 1.5px solid var(--colorLavenderBorder);
-  border-radius: 999px;
-  background: var(--colorWhite);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--colorInk);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: var(--fontWeightSemiBold);
+  text-decoration: underline;
 
   &:hover {
-    border-color: var(--colorMagenta);
+    background: var(--colorGrey50);
     color: var(--colorInk);
   }
 }

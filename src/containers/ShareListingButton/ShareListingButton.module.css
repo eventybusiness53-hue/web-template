@@ -5,17 +5,18 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  border: 1.5px solid var(--colorLavenderBorder);
-  border-radius: 999px;
-  background: var(--colorWhite);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--colorInk);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: var(--fontWeightSemiBold);
+  text-decoration: underline;
   cursor: pointer;
   transition: var(--transitionStyleButton);
 
   &:hover {
-    border-color: var(--marketplaceColor);
+    background: var(--colorGrey50);
   }
 }
 
