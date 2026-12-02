@@ -94,3 +94,42 @@ export const summariseDashboard = ({ listings, enquiries, todayIso }) => {
     hasListings: (listings || []).length > 0,
   };
 };
+
+/**
+ * The venue's setup checklist: what a new venue needs to do before guests can find and
+ * book it. Items link to where each step is done.
+ *
+ * @param {Object} params
+ * @param {Object} params.currentUser
+ * @param {Array<Object>} params.listings the venue's own listings (with images)
+ * @param {string} params.todayIso
+ * @returns {Array<{key: string, done: boolean, link: {name: string, params?: Object}}>}
+ */
+export const setupChecklist = ({ currentUser, listings = [], todayIso }) => {
+  const published = listings.filter(l => l?.attributes?.state === 'published');
+  const hasPhotoListing = listings.some(l => (l?.images || []).length > 0);
+  const hasUsualPrice = listings.some(l => Number(l?.attributes?.publicData?.standard_price) > 0);
+  const hasUpcomingOffer = published.some(l => {
+    const iso = l?.attributes?.publicData?.offer_date;
+    return iso && iso >= todayIso;
+  });
+  return [
+    {
+      key: 'profile',
+      done: !!currentUser?.profileImage?.id,
+      link: { name: 'ProfileSettingsPage' },
+    },
+    {
+      key: 'listing',
+      done: hasPhotoListing,
+      link: listings.length > 0 ? { name: 'ManageListingsPage' } : { name: 'NewListingPage' },
+    },
+    { key: 'usualPrice', done: hasUsualPrice, link: { name: 'ManageListingsPage' } },
+    { key: 'offer', done: hasUpcomingOffer, link: { name: 'VenueCalendarPage' } },
+    {
+      key: 'payouts',
+      done: !!currentUser?.attributes?.stripeConnected,
+      link: { name: 'StripePayoutPage' },
+    },
+  ];
+};

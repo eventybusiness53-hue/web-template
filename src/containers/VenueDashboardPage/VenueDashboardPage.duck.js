@@ -31,7 +31,13 @@ export const getDashboardListings = state => {
 
 // ================ Async Thunks ================ //
 
-const fetchOwnListings = sdk => sdk.ownListings.query({ perPage: OWN_LISTINGS });
+const fetchOwnListings = sdk =>
+  sdk.ownListings.query({
+    perPage: OWN_LISTINGS,
+    include: ['images'],
+    'fields.image': ['variants.square-small'],
+    'limit.images': 1,
+  });
 
 const fetchRecentEnquiries = (sdk, dispatch) =>
   sdk.transactions

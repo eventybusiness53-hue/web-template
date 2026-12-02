@@ -27,12 +27,13 @@ import FooterContainer from '../FooterContainer/FooterContainer';
 import { getStateData } from '../InboxPage/InboxPage.stateData';
 import { localTodayIso } from '../VenueCalendarPage/VenueCalendarPage.helpers';
 
-import { summariseDashboard, QUIET_DATE_WINDOW_DAYS } from './VenueDashboardPage.helpers';
 import {
-  closePastOffers,
-  getDashboardListings,
-  refreshReplyTime,
-} from './VenueDashboardPage.duck';
+  summariseDashboard,
+  QUIET_DATE_WINDOW_DAYS,
+  setupChecklist,
+} from './VenueDashboardPage.helpers';
+import SetupChecklist from './SetupChecklist';
+import { closePastOffers, getDashboardListings, refreshReplyTime } from './VenueDashboardPage.duck';
 
 import css from './VenueDashboardPage.module.css';
 
@@ -118,6 +119,8 @@ export const VenueDashboardPageComponent = props => {
     todayIso,
   });
 
+  const checklist = setupChecklist({ currentUser, listings, todayIso });
+
   const firstName = currentUser?.attributes?.profile?.firstName;
   const oldestWaiting = needsReply[0]
     ? waitingTime(needsReply[0].tx.attributes.lastTransitionedAt)
@@ -156,6 +159,8 @@ export const VenueDashboardPageComponent = props => {
               </NamedLink>
             </div>
           </header>
+
+          {!fetchInProgress ? <SetupChecklist items={checklist} /> : null}
 
           {fetchInProgress && listings.length === 0 ? (
             <div className={css.loading}>

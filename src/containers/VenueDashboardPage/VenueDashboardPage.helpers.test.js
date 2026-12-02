@@ -64,3 +64,40 @@ describe('VenueDashboardPage helpers', () => {
     expect(summary.quietDates[0]).toBe('2027-03-06');
   });
 });
+
+describe('setupChecklist', () => {
+  const { setupChecklist } = require('./VenueDashboardPage.helpers');
+  const listing = (attrs, images = []) => ({
+    attributes: { state: 'published', ...attrs },
+    images,
+  });
+
+  it('starts with everything to do', () => {
+    const items = setupChecklist({ currentUser: {}, listings: [], todayIso: '2027-01-01' });
+    expect(items.map(i => i.done)).toEqual([false, false, false, false, false]);
+    expect(items[1].link.name).toEqual('NewListingPage');
+  });
+
+  it('ticks off finished steps', () => {
+    const items = setupChecklist({
+      currentUser: { profileImage: { id: 'img' }, attributes: { stripeConnected: true } },
+      listings: [
+        listing({ publicData: { standard_price: 9000, offer_date: '2027-02-01' } }, [{ id: 1 }]),
+      ],
+      todayIso: '2027-01-01',
+    });
+    expect(items.every(i => i.done)).toBe(true);
+  });
+
+  it('does not count past or draft offers', () => {
+    const items = setupChecklist({
+      currentUser: {},
+      listings: [
+        listing({ publicData: { offer_date: '2026-12-01' } }),
+        { attributes: { state: 'draft', publicData: { offer_date: '2027-03-01' } } },
+      ],
+      todayIso: '2027-01-01',
+    });
+    expect(items.find(i => i.key === 'offer').done).toBe(false);
+  });
+});
