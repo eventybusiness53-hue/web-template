@@ -55,6 +55,8 @@ import SectionAuthorMaybe from './SectionAuthorMaybe';
 import SectionMapMaybe from './SectionMapMaybe';
 import SectionOfferMaybe from './SectionOfferMaybe';
 import ReplyTimeBadge from './ReplyTimeBadge';
+import { SectionHostRow, SectionOfferCalendar, SectionSimilarVenues } from './SectionVenueExtras';
+import SectionPhotoGrid from './SectionPhotoGrid';
 import ShareListingButton from '../ShareListingButton/ShareListingButton';
 import SectionGallery from './SectionGallery';
 import CustomListingFields from './CustomListingFields';
@@ -257,7 +259,15 @@ export const ListingPageComponent = props => {
               }}
             />
             {showListingImage && (
+              <SectionPhotoGrid
+                listing={currentListing}
+                onManageDisableScrolling={onManageDisableScrolling}
+                className={css.desktopPhotoGrid}
+              />
+            )}
+            {showListingImage && (
               <SectionGallery
+                className={css.mobileGallery}
                 listing={currentListing}
                 variantPrefix={config.layout.listingImage.variantPrefix}
                 aspectWidth={config.layout.listingImage.aspectWidth}
@@ -289,6 +299,7 @@ export const ListingPageComponent = props => {
               </div>
             ) : null}
             <SectionOfferMaybe listing={currentListing} />
+            <SectionHostRow listing={currentListing} />
             {showDescription && <SectionText text={description} showAsIngress />}
 
             <CustomListingFields
@@ -299,6 +310,7 @@ export const ListingPageComponent = props => {
               intl={intl}
             />
 
+            <SectionOfferCalendar listing={currentListing} />
             <SectionMapMaybe
               geolocation={geolocation}
               publicData={publicData}
@@ -319,6 +331,7 @@ export const ListingPageComponent = props => {
               currentUser={currentUser}
               onManageDisableScrolling={onManageDisableScrolling}
             />
+            <SectionSimilarVenues listing={currentListing} />
           </div>
           <div className={css.orderColumnForProductLayout}>
             <OrderPanel

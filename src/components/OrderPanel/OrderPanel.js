@@ -213,6 +213,49 @@ const OfferCtaLine = ({ listing }) => {
   );
 };
 
+// QuickVenue: usual price, saving and offer price under the price (desktop panel)
+const OfferBreakdown = ({ listing, intl }) => {
+  const { standardPrice, savingPercent } = getOfferDetails(listing);
+  const price = listing?.attributes?.price;
+  if (!standardPrice || !savingPercent || !price?.amount || isOfferExpired(listing)) {
+    return null;
+  }
+  const currency = price.currency;
+  const offer = price.amount / 100;
+  const money = value =>
+    intl.formatNumber(value, { style: 'currency', currency, maximumFractionDigits: 0 });
+  return (
+    <div className={css.offerBreakdown}>
+      <span className={css.offerSavingPill}>
+        <FormattedMessage
+          id="OrderPanel.youSave"
+          values={{ amount: money(standardPrice - offer), percent: savingPercent }}
+        />
+      </span>
+      <dl className={css.offerLines}>
+        <div className={css.offerLine}>
+          <dt>
+            <FormattedMessage id="OrderPanel.usualPrice" />
+          </dt>
+          <dd>{money(standardPrice)}</dd>
+        </div>
+        <div className={classNames(css.offerLine, css.offerLineSaving)}>
+          <dt>
+            <FormattedMessage id="OrderPanel.dateSaving" />
+          </dt>
+          <dd>−{money(standardPrice - offer)}</dd>
+        </div>
+        <div className={classNames(css.offerLine, css.offerLineTotal)}>
+          <dt>
+            <FormattedMessage id="OrderPanel.offerPrice" />
+          </dt>
+          <dd>{money(offer)}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+};
+
 const PriceMissing = () => {
   return (
     <p className={css.error}>
@@ -490,6 +533,8 @@ const OrderPanel = props => {
             marketplaceCurrency={marketplaceCurrency}
           />
         )}
+
+        {!hidePrice ? <OfferBreakdown listing={listing} intl={intl} /> : null}
 
         {!hideAuthorInfo && (
           <div className={css.author}>

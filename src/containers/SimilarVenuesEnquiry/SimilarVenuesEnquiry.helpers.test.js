@@ -1,6 +1,10 @@
 import { rankSimilarVenues } from './SimilarVenuesEnquiry.helpers';
 
-const listing = (id, offerDate, { author = `a-${id}`, alias = 'default-inquiry/release-1' } = {}) => ({
+const listing = (
+  id,
+  offerDate,
+  { author = `a-${id}`, alias = 'default-inquiry/release-1' } = {}
+) => ({
   id: { uuid: id },
   author: { id: { uuid: author } },
   attributes: { publicData: { offer_date: offerDate, transactionProcessAlias: alias } },

@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { denormalisedResponseEntities } from '../../util/data';
+import { createImageVariantConfig } from '../../util/sdkLoader';
 import { storableError } from '../../util/errors';
 import { INQUIRY_PROCESS_NAME, getProcess } from '../../transactions/transaction';
 
@@ -12,8 +13,11 @@ const CANDIDATES = 48;
  */
 export const fetchSimilarVenueCandidates = createAsyncThunk(
   'app/SimilarVenuesEnquiry/fetchCandidates',
-  (_, { extra: sdk, rejectWithValue }) =>
-    sdk.listings
+  (params, { extra: sdk, rejectWithValue }) => {
+    const { aspectWidth = 1, aspectHeight = 1, variantPrefix = 'listing-card' } =
+      params?.listingImageConfig || {};
+    const aspectRatio = aspectHeight / aspectWidth;
+    return sdk.listings
       .query({
         perPage: CANDIDATES,
         include: ['author', 'images'],
@@ -27,11 +31,19 @@ export const fetchSimilarVenueCandidates = createAsyncThunk(
           'publicData.unitType',
         ],
         'fields.user': ['profile.displayName'],
-        'fields.image': ['variants.square-small', 'variants.square-small2x'],
+        'fields.image': [
+          'variants.square-small',
+          'variants.square-small2x',
+          `variants.${variantPrefix}`,
+          `variants.${variantPrefix}-2x`,
+        ],
+        ...createImageVariantConfig(`${variantPrefix}`, 400, aspectRatio),
+        ...createImageVariantConfig(`${variantPrefix}-2x`, 800, aspectRatio),
         'limit.images': 1,
       })
       .then(response => denormalisedResponseEntities(response))
-      .catch(e => rejectWithValue(storableError(e)))
+      .catch(e => rejectWithValue(storableError(e)));
+  }
 );
 
 /**
@@ -69,5 +81,5 @@ export const sendSimilarEnquiries = createAsyncThunk(
       }
     }
     return { sent, failed };
-  },
+  }
 );

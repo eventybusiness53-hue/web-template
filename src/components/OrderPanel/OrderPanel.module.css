@@ -1,6 +1,14 @@
 @import '../../styles/customMediaQueries.css';
 
 .root {
+  /* QuickVenue: the desktop enquiry panel is a floating card */
+  @media (--viewportLarge) {
+    padding: 24px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background: var(--colorWhite);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
 }
 
 /* Order form inside modalContainer needs special handling */
@@ -314,4 +322,72 @@
   line-height: 16px;
   font-weight: var(--fontWeightBold);
   white-space: nowrap;
+}
+
+/* QuickVenue: offer price breakdown */
+.offerBreakdown {
+  display: none;
+  margin: 8px 0 20px;
+
+  @media (--viewportLarge) {
+    display: block;
+  }
+}
+
+.offerSavingPill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--colorOfferSubtle);
+  color: var(--marketplaceColor);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightBold);
+}
+
+.offerLines {
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid #ebebeb;
+}
+
+.offerLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--colorInk);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  & dt {
+    text-decoration: underline;
+  }
+
+  & dd {
+    margin: 0;
+  }
+}
+
+.offerLineSaving {
+  color: var(--marketplaceColor);
+
+  & dt {
+    text-decoration: none;
+  }
+}
+
+.offerLineTotal {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ebebeb;
+  font-weight: var(--fontWeightBold);
+
+  & dt {
+    text-decoration: none;
+  }
 }

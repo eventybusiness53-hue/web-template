@@ -85,7 +85,10 @@ const SimilarVenuesEnquiry = props => {
     return (
       <section className={css.root} aria-live="polite">
         <h2 className={css.heading}>
-          <FormattedMessage id="SimilarVenuesEnquiry.sentHeading" values={{ count: sentIds.size }} />
+          <FormattedMessage
+            id="SimilarVenuesEnquiry.sentHeading"
+            values={{ count: sentIds.size }}
+          />
         </h2>
         <ul className={css.list}>
           {result.sent.map(({ listingId: id, transactionId }) => {

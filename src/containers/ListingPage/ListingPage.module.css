@@ -849,3 +849,18 @@
 
   margin: 0 0 16px;
 }
+
+/* QuickVenue: photo grid on desktop, swipeable gallery on smaller screens */
+.desktopPhotoGrid {
+  display: none;
+
+  @media (--viewportLarge) {
+    display: block;
+  }
+}
+
+.mobileGallery {
+  @media (--viewportLarge) {
+    display: none;
+  }
+}

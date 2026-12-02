@@ -24,9 +24,17 @@ const usesInquiryProcess = listing =>
  * @param {Object} current the listing the guest already enquired about
  * @param {string} todayIso YYYY-MM-DD
  * @param {number} max
+ * @param {Object} [options]
+ * @param {boolean} [options.anyProcess] include listings that don't take enquiries
  * @returns {Array<Object>}
  */
-export const rankSimilarVenues = (listings, current, todayIso, max = MAX_SIMILAR_VENUES) => {
+export const rankSimilarVenues = (
+  listings,
+  current,
+  todayIso,
+  max = MAX_SIMILAR_VENUES,
+  options = {}
+) => {
   const currentId = current?.id?.uuid;
   const currentAuthorId = current?.author?.id?.uuid;
   const targetDate = current?.attributes?.publicData?.offer_date;
@@ -47,7 +55,7 @@ export const rankSimilarVenues = (listings, current, todayIso, max = MAX_SIMILAR
         l?.id?.uuid &&
         l.id.uuid !== currentId &&
         (!currentAuthorId || l.author?.id?.uuid !== currentAuthorId) &&
-        usesInquiryProcess(l) &&
+        (options.anyProcess || usesInquiryProcess(l)) &&
         !isOfferExpired(l, todayIso)
     )
     .map(l => ({ listing: l, score: score(l) }))
