@@ -338,7 +338,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--colorOffer);
-  color: var(--colorInk);
+  color: var(--colorWhite);
   font-size: 12px;
   font-weight: var(--fontWeightBold);
 }
