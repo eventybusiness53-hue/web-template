@@ -1,4 +1,4 @@
-import { withQuickVenueSections } from './QuickVenueSections';
+import { findCapacityField, withQuickVenueSections } from './QuickVenueSections';
 
 describe('withQuickVenueSections', () => {
   it('uses the QuickVenue home page sections in place of the Console ones', () => {
@@ -26,5 +26,14 @@ describe('withQuickVenueSections', () => {
   it('leaves missing page data untouched', () => {
     expect(withQuickVenueSections(undefined)).toBeUndefined();
     expect(withQuickVenueSections({ meta: {} })).toEqual({ meta: {} });
+  });
+});
+
+describe('findCapacityField', () => {
+  it('finds a searchable capacity field', () => {
+    const field = { key: 'max_guests', schemaType: 'long', filterConfig: { indexForSearch: true } };
+    expect(findCapacityField([{ key: 'other' }, field])).toBe(field);
+    expect(findCapacityField([{ ...field, filterConfig: {} }])).toBeNull();
+    expect(findCapacityField(undefined)).toBeNull();
   });
 });

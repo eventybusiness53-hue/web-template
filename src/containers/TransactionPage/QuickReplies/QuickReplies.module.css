@@ -1,0 +1,92 @@
+.root {
+  margin: 0 0 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightSemiBold);
+  color: var(--colorInkMuted);
+}
+
+.saveButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--marketplaceColor);
+  font-size: 13px;
+  font-weight: var(--fontWeightSemiBold);
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  max-width: 260px;
+  padding: 6px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 999px;
+  background: var(--colorWhite);
+  color: var(--colorInk);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--fontWeightMedium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--colorInk);
+  }
+}
+
+.savedChip {
+  display: inline-flex;
+  align-items: center;
+
+  & .chip {
+    border-color: var(--marketplaceColor);
+    background: #f2eeff;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}
+
+.remove {
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--marketplaceColor);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  background: #f2eeff;
+  color: var(--marketplaceColor);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: #e5ddff;
+  }
+}

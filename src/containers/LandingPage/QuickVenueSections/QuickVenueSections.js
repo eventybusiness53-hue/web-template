@@ -39,6 +39,27 @@ import css from './QuickVenueSections.module.css';
 
 const OCCASIONS = ['wedding', 'celebration', 'corporate', 'dry-hire'];
 
+// Venue capacity fields QuickVenue recognises, in order of preference
+const CAPACITY_KEYS = ['max_guests', 'capacity', 'guest_capacity', 'maxGuests'];
+
+/**
+ * The venue capacity listing field, if it is set up as a searchable number in Console.
+ * With it, the guests typed into the search only show venues that fit them.
+ *
+ * @param {Array<Object>} listingFields
+ * @returns {Object|null}
+ */
+export const findCapacityField = listingFields => {
+  const fields = (listingFields || []).filter(
+    f => f?.schemaType === 'long' && f?.filterConfig?.indexForSearch
+  );
+  for (const key of CAPACITY_KEYS) {
+    const found = fields.find(f => f.key === key);
+    if (found) return found;
+  }
+  return null;
+};
+
 /** The large four-part search bar under the header: occasion, where, when, guests. */
 export const SectionQuickVenueSearch = props => {
   const { sectionId } = props;
@@ -47,13 +68,18 @@ export const SectionQuickVenueSearch = props => {
   const routes = useRouteConfiguration();
   const config = useConfiguration();
   const monthField = findOfferMonthField(config?.listing?.listingFields);
+  const capacityField = findCapacityField(config?.listing?.listingFields);
   const [values, setValues] = useState({ occasion: '', where: '', month: '', guests: '' });
   const set = key => e => setValues({ ...values, [key]: e.target.value });
 
   const onSubmit = e => {
     e.preventDefault();
     const month = Number(values.month);
+    const guests = Math.round(Number(values.guests));
     const query = {
+      ...(guests > 0 && capacityField
+        ? { [constructQueryParamName(capacityField.key, capacityField.scope)]: `${guests},` }
+        : {}),
       ...(values.occasion ? { pub_categoryLevel1: values.occasion } : {}),
       ...(values.where.trim() ? { keywords: values.where.trim() } : {}),
       ...(month && monthField

@@ -9,6 +9,8 @@ import { propTypes } from '../../../util/types';
 import { Form, FieldTextInput, FileUpload, Button } from '../../../components';
 import { MAX_FILE_UPLOAD_COUNT } from '../../../util/fileHelpers';
 
+import QuickReplies from '../QuickReplies/QuickReplies';
+
 import css from './SendMessageForm.module.css';
 
 const BLUR_TIMEOUT_MS = 100;
@@ -75,6 +77,7 @@ const IconAttachFile = () => {
  * @param {Function} props.onFocus - The on focus function
  * @param {Function} props.onBlur - The on blur function
  * @param {propTypes.error} props.sendMessageError - The send message error
+ * @param {Object} [props.quickReplies] - QuickVenue: { saved, onSave, onRemove, saving } for venues
  * @param {intlShape} props.intl - The intl
  * @returns {JSX.Element} The SendMessageForm component
  */
@@ -128,6 +131,7 @@ class SendMessageFormComponent extends Component {
             onRemoveFile,
             onDownloadFile,
             marketplaceName,
+            quickReplies,
           } = formRenderProps;
 
           const classes = classNames(rootClassName || css.root, className);
@@ -161,6 +165,13 @@ class SendMessageFormComponent extends Component {
 
           return (
             <Form className={classes} onSubmit={values => handleSubmit(values, formApi)}>
+              {quickReplies ? (
+                <QuickReplies
+                  {...quickReplies}
+                  currentText={formState.values.message}
+                  onPick={text => formApi.change('message', text)}
+                />
+              ) : null}
               <FieldTextInput
                 inputRootClass={css.textarea}
                 type="textarea"

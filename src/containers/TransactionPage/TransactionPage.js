@@ -74,6 +74,8 @@ import RequestChangesModal from './RequestChangesModal/RequestChangesModal';
 import MakeCounterOfferModal from './MakeCounterOfferModal/MakeCounterOfferModal';
 import SendMessageForm from './SendMessageForm/SendMessageForm';
 import TransactionPanel from './TransactionPanel/TransactionPanel';
+import { addQuickReply, getQuickReplies, removeQuickReply } from '../../util/quickReplies';
+import { updateQuickReplies } from '../../ducks/quickReplies.duck';
 import SimilarVenuesEnquiry from '../SimilarVenuesEnquiry/SimilarVenuesEnquiry';
 import EnquiryNextSteps from '../EnquiryNextSteps/EnquiryNextSteps';
 
@@ -342,6 +344,8 @@ export const TransactionPageComponent = props => {
   const [isMakeCounterOfferModalOpen, setMakeCounterOfferModalOpen] = useState(false);
   const [counterOfferSubmitted, setCounterOfferSubmitted] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [quickReplySaving, setQuickReplySaving] = useState(false);
+  const quickReplyDispatch = useDispatch();
 
   useEffect(() => {
     setMounted(true);
@@ -908,6 +912,27 @@ export const TransactionPageComponent = props => {
             onFileUpload={onUploadFileToPanel}
             onRemoveFile={onRemoveFileFromPanel}
             onDownloadFile={onDownloadFile}
+            quickReplies={
+              isProviderRole
+                ? {
+                    saved: getQuickReplies(currentUser),
+                    saving: quickReplySaving,
+                    onSave: text => {
+                      setQuickReplySaving(true);
+                      const id = `qr-${Date.now().toString(36)}`;
+                      Promise.resolve(
+                        quickReplyDispatch(
+                          updateQuickReplies(addQuickReply(getQuickReplies(currentUser), text, id))
+                        )
+                      ).finally(() => setQuickReplySaving(false));
+                    },
+                    onRemove: id =>
+                      quickReplyDispatch(
+                        updateQuickReplies(removeQuickReply(getQuickReplies(currentUser), id))
+                      ),
+                  }
+                : null
+            }
           />
         ) : null
       }
