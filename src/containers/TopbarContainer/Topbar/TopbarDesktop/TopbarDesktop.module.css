@@ -427,3 +427,46 @@
     }
   }
 }
+
+/* QuickVenue: centred links on the home page */
+.homeNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.homeNavLink {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--colorInk);
+  font-size: 16px;
+  font-weight: var(--fontWeightSemiBold);
+  white-space: nowrap;
+
+  &:hover {
+    background: #f7f7f7;
+    color: var(--colorInk);
+    text-decoration: none;
+  }
+}
+
+.homeNavActive {
+  background: #f4f1fb;
+  color: var(--marketplaceColor);
+
+  &:hover {
+    background: #ece6fb;
+    color: var(--marketplaceColor);
+  }
+}
+
+/* Home page: the search bar row continues the header, so no divider */
+.rootHome {
+  border-bottom: 0;
+}

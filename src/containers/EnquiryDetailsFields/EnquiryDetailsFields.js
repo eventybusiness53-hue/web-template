@@ -5,6 +5,8 @@ import { useIntl } from '../../util/reactIntl';
 import * as validators from '../../util/validators';
 import { FieldSelect, FieldTextInput } from '../../components';
 
+import { readSearchGuests } from './searchGuests';
+
 import css from './EnquiryDetailsFields.module.css';
 
 /**
@@ -41,6 +43,7 @@ const EnquiryDetailsFields = props => {
         inputMode="numeric"
         label={intl.formatMessage({ id: 'CheckoutPageWithInquiryProcess.guestsLabel' })}
         placeholder="80"
+        initialValue={readSearchGuests()}
         validate={guestsValidate}
       />
       <FieldTextInput

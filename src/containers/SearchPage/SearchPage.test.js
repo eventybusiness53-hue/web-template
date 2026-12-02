@@ -339,6 +339,7 @@ describe('SearchPage', () => {
         initialState,
         config,
         routeConfiguration,
+        initialEntries: ['/s'],
         messages: { 'FieldSelectTree.screenreader.option': 'Choose {optionName}.' },
       }
     );
@@ -429,6 +430,7 @@ describe('SearchPage', () => {
       initialState,
       config,
       routeConfiguration,
+      initialEntries: ['/s'],
       messages: {
         'SearchPage.screenreader.openFilterButton': 'Filter: {label}',
         'FieldSelectTree.screenreader.option': 'Choose {optionName}.',
@@ -524,6 +526,7 @@ describe('SearchPage', () => {
         initialState,
         config,
         routeConfiguration,
+        initialEntries: ['/s'],
         messages: {
           'FieldSelectTree.screenreader.option': 'Choose {optionName}.',
         },
@@ -575,6 +578,7 @@ describe('SearchPage', () => {
         initialState,
         config,
         routeConfiguration,
+        initialEntries: ['/s'],
         messages: {
           'FieldSelectTree.screenreader.option': 'Choose {optionName}.',
         },
@@ -613,6 +617,7 @@ describe('SearchPage', () => {
         initialState,
         config,
         routeConfiguration,
+        initialEntries: ['/s'],
       }
     );
 

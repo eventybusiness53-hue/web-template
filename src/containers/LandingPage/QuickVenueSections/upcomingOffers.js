@@ -71,8 +71,12 @@ export const fetchUpcomingOffers = createAsyncThunk(
           'publicData.cardStyle',
           'publicData.offer_date',
           'publicData.standard_price',
+          'publicData.categoryLevel1',
+          'publicData.max_guests',
+          'publicData.capacity',
+          'publicData.guest_capacity',
         ],
-        'fields.user': ['profile.displayName', 'profile.abbreviatedName'],
+        'fields.user': ['profile.displayName', 'profile.abbreviatedName', 'profile.publicData'],
         'fields.image': [
           `variants.${variantPrefix}`,
           `variants.${variantPrefix}-2x`,

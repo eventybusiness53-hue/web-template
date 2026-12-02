@@ -211,7 +211,9 @@ const TopbarDesktop = props => {
     : showCreateListingLinkForUser(config, null);
 
   const giveSpaceForSearch = customLinks == null || customLinks?.length === 0;
-  const classes = classNames(rootClassName || css.root, className);
+  const classes = classNames(rootClassName || css.root, className, {
+    [css.rootHome]: currentPage === 'LandingPage',
+  });
 
   const inboxLinkMaybe = authenticatedOnClientSide ? (
     <InboxLink notificationCount={notificationCount} inboxTab={inboxTab} />
@@ -238,6 +240,18 @@ const TopbarDesktop = props => {
       initialValues={initialSearchFormValues}
       appConfig={config}
     />
+  ) : currentPage === 'LandingPage' ? (
+    <div className={css.homeNav}>
+      <NamedLink name="SearchPage" className={classNames(css.homeNavLink, css.homeNavActive)}>
+        <FormattedMessage id="TopbarDesktop.homeNavOffers" />
+      </NamedLink>
+      <NamedLink name="SearchPage" className={css.homeNavLink}>
+        <FormattedMessage id="TopbarDesktop.homeNavVenues" />
+      </NamedLink>
+      <a href="#how-it-works" className={css.homeNavLink}>
+        <FormattedMessage id="TopbarDesktop.homeNavHow" />
+      </a>
+    </div>
   ) : (
     <div
       className={classNames(css.spacer, css.topbarSearchWithLeftPadding, {

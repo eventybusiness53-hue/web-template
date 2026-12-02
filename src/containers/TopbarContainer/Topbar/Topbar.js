@@ -293,8 +293,10 @@ const TopbarComponent = props => {
   const showSearchNotOnLandingPage =
     searchFormDisplay === SEARCH_DISPLAY_NOT_LANDING_PAGE && resolvedCurrentPage !== 'LandingPage';
 
+  // QuickVenue: the home page has its own large search bar under the header
   const showSearchForm =
-    showSearchOnAllPages || showSearchOnSearchPage || showSearchNotOnLandingPage;
+    (showSearchOnAllPages || showSearchOnSearchPage || showSearchNotOnLandingPage) &&
+    resolvedCurrentPage !== 'LandingPage';
 
   const mobileSearchButtonMaybe = showSearchForm ? (
     <Button

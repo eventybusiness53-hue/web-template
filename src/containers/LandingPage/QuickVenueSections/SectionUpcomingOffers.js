@@ -1,61 +1,27 @@
-import React, { useEffect, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import React from 'react';
 import classNames from 'classnames';
 
 import { FormattedMessage } from '../../../util/reactIntl';
-import { useConfiguration } from '../../../context/configurationContext';
 import { todayIsoDate } from '../../../util/offers';
 import { ListingCard, NamedLink } from '../../../components';
 import SaveListingButton from '../../SaveListingButton/SaveListingButton';
 
-import { daysUntil, fetchUpcomingOffers, pickUpcomingOffers } from './upcomingOffers';
+import { daysUntil } from './upcomingOffers';
+import { useUpcomingOffers } from './useUpcomingOffers';
 
 import css from './SectionUpcomingOffers.module.css';
-
-// Both home page rows use the same listings: load them once per page view
-let pending = null;
-const loadOffers = (dispatch, listingImageConfig) => {
-  if (!pending) {
-    pending = Promise.resolve(dispatch(fetchUpcomingOffers({ listingImageConfig })))
-      .then(action => (Array.isArray(action?.payload) ? action.payload : []))
-      .catch(() => [])
-      .finally(() => {
-        // allow a fresh load on the next visit
-        setTimeout(() => {
-          pending = null;
-        }, 1000);
-      });
-  }
-  return pending;
-};
-
-const useOffers = (days, max) => {
-  const config = useConfiguration();
-  const dispatch = useDispatch();
-  const [offers, setOffers] = useState([]);
-  useEffect(() => {
-    let active = true;
-    loadOffers(dispatch, config?.layout?.listingImage).then(listings => {
-      if (active) setOffers(pickUpcomingOffers(listings, todayIsoDate(), days, max));
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-  return offers;
-};
 
 const saveButton = listing => (
   <SaveListingButton listingId={listing.id.uuid} listingTitle={listing.attributes.title} />
 );
 
 /**
- * "Last-minute this fortnight": the five soonest offers, each with Today / Tomorrow / In N days.
- * Hidden when there are none.
+ * "Last-minute this fortnight": the five soonest offers in portrait cards, each tagged
+ * Today / Tomorrow / In N days. Hidden when there are none.
  */
 const SectionUpcomingOffers = props => {
   const { sectionId } = props;
-  const offers = useOffers(14, 5);
+  const offers = useUpcomingOffers(14, 5);
   const todayIso = todayIsoDate();
   if (offers.length === 0) {
     return null;
@@ -80,13 +46,16 @@ const SectionUpcomingOffers = props => {
           const days = daysUntil(listing.attributes.publicData.offer_date, todayIso);
           return (
             <li key={listing.id.uuid} className={css.item}>
-              <span className={classNames(css.countdown, { [css.soon]: days <= 2 })}>
-                <FormattedMessage id="SectionUpcomingOffers.daysLeft" values={{ days }} />
-              </span>
               <ListingCard
                 listing={listing}
                 renderSizes="(max-width: 767px) 70vw, 260px"
                 showAuthorInfo={false}
+                imageAspect={{ width: 4, height: 5 }}
+                photoTag={
+                  <span className={classNames(css.when, { [css.hot]: days <= 2 })}>
+                    <FormattedMessage id="SectionUpcomingOffers.daysLeft" values={{ days }} />
+                  </span>
+                }
                 actionSlot={saveButton(listing)}
               />
             </li>
@@ -103,7 +72,7 @@ const SectionUpcomingOffers = props => {
  */
 export const SectionOffersGrid = props => {
   const { sectionId } = props;
-  const offers = useOffers(365, 8);
+  const offers = useUpcomingOffers(365, 8);
   if (offers.length === 0) {
     return null;
   }
@@ -128,6 +97,9 @@ export const SectionOffersGrid = props => {
             <ListingCard
               listing={listing}
               renderSizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw"
+              imageAspect={{ width: 20, height: 19 }}
+              showReplyTime
+              showCapacity
               actionSlot={saveButton(listing)}
             />
           </li>

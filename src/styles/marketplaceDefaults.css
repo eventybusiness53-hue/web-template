@@ -238,7 +238,7 @@ body {
   font-optical-sizing: auto;
 
   color: var(--colorInk);
-  background-color: var(--colorIvory);
+  background-color: var(--colorWhite);
 }
 
 ::selection {

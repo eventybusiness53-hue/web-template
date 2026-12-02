@@ -238,6 +238,7 @@ describe('ListingPage variants', () => {
         initialState,
         config,
         routeConfiguration,
+        initialEntries: ['/l/listing1-title/listing1'],
       }
     );
 
@@ -294,6 +295,7 @@ describe('ListingPage variants', () => {
         initialState,
         config,
         routeConfiguration,
+        initialEntries: ['/l/listing1-title/listing1'],
       }
     );
     await waitFor(() => {

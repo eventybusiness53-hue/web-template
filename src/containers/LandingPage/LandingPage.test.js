@@ -60,11 +60,10 @@ describe('LandingPage', () => {
     );
 
     await waitFor(() => {
-      // Expect following texts to be found from rendered UI (inside <body>)
-      expect(getByText('Landing page')).toBeInTheDocument();
-      expect(getByText('This is the description of the section')).toBeInTheDocument();
-      expect(getByText('Block title here')).toBeInTheDocument();
-      expect(getByText('Lorem ipsum')).toBeInTheDocument();
+      // The QuickVenue home page sections replace the Console sections
+      expect(getByText('QuickVenueHome.heroTitleLine1')).toBeInTheDocument();
+      expect(getByText('QuickVenueHome.searchButton')).toBeInTheDocument();
+      expect(getByText('QuickVenueHome.howTitle')).toBeInTheDocument();
     });
   });
 });

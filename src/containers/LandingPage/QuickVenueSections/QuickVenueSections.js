@@ -1,16 +1,32 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useHistory } from 'react-router-dom';
+import classNames from 'classnames';
 
 import { FormattedMessage, useIntl } from '../../../util/reactIntl';
-import { NamedLink } from '../../../components';
+import { createResourceLocatorString } from '../../../util/routes';
+import { createSlug } from '../../../util/urlHelpers';
+import { useRouteConfiguration } from '../../../context/routeConfigurationContext';
+import { useConfiguration } from '../../../context/configurationContext';
+import { getOfferDetails, todayIsoDate } from '../../../util/offers';
+import { constructQueryParamName } from '../../../util/search';
+import { NamedLink, ResponsiveImage } from '../../../components';
 import CategoryBar from '../../CategoryBar/CategoryBar';
+import {
+  findOfferMonthField,
+  upcomingMonths,
+} from '../../SearchPage/OfferMonthChips/OfferMonthChips';
+import { saveSearchGuests } from '../../EnquiryDetailsFields/searchGuests';
 
 import heroGardenCeremony from '../../../assets/quickvenue/hero-garden-ceremony.jpg';
 import heroCourtyard from '../../../assets/quickvenue/hero-courtyard.jpg';
+import heroCoupleArch from '../../../assets/quickvenue/hero-couple-arch.jpg';
 import occasionWedding from '../../../assets/quickvenue/occasion-wedding.jpg';
 import occasionCelebration from '../../../assets/quickvenue/occasion-celebration.jpg';
 import occasionCorporate from '../../../assets/quickvenue/occasion-corporate.jpg';
 
 import SectionUpcomingOffers, { SectionOffersGrid } from './SectionUpcomingOffers';
+import { daysUntil } from './upcomingOffers';
+import { useUpcomingOffers } from './useUpcomingOffers';
 
 import css from './QuickVenueSections.module.css';
 
@@ -18,25 +34,199 @@ import css from './QuickVenueSections.module.css';
  * QuickVenue home page sections ("polished marketplace" design).
  *
  * Custom PageBuilder sections that LandingPage.js injects into the Console-managed landing
- * page (Build > Content > Pages > landing-page). A leading Console "hero" section is replaced
- * by quickvenueHero, whose headline and intro use the Console title and description if set.
- * Other Console sections are kept, after the occasion tiles.
+ * page (Build > Content > Pages > landing-page).
  */
 
-const textOf = field => (typeof field?.content === 'string' ? field.content.trim() : '');
+const OCCASIONS = ['wedding', 'celebration', 'corporate', 'dry-hire'];
 
-/** Category icons under the header. */
+/** The large four-part search bar under the header: occasion, where, when, guests. */
+export const SectionQuickVenueSearch = props => {
+  const { sectionId } = props;
+  const intl = useIntl();
+  const history = useHistory();
+  const routes = useRouteConfiguration();
+  const config = useConfiguration();
+  const monthField = findOfferMonthField(config?.listing?.listingFields);
+  const [values, setValues] = useState({ occasion: '', where: '', month: '', guests: '' });
+  const set = key => e => setValues({ ...values, [key]: e.target.value });
+
+  const onSubmit = e => {
+    e.preventDefault();
+    const month = Number(values.month);
+    const query = {
+      ...(values.occasion ? { pub_categoryLevel1: values.occasion } : {}),
+      ...(values.where.trim() ? { keywords: values.where.trim() } : {}),
+      ...(month && monthField
+        ? { [constructQueryParamName(monthField.key, monthField.scope)]: `${month},${month + 1}` }
+        : {}),
+    };
+    saveSearchGuests(values.guests);
+    history.push(createResourceLocatorString('SearchPage', routes, {}, query));
+  };
+  const monthLabel = m =>
+    intl.formatDate(new Date(Math.floor(m / 100), (m % 100) - 1, 1), {
+      month: 'long',
+      year: 'numeric',
+    });
+
+  return (
+    <section id={sectionId} className={css.searchRow}>
+      <form className={css.searchBar} onSubmit={onSubmit} role="search">
+        <label className={css.seg}>
+          <span className={css.segLabel}>
+            <FormattedMessage id="QuickVenueHome.searchOccasion" />
+          </span>
+          <select className={css.segInput} value={values.occasion} onChange={set('occasion')}>
+            <option value="">
+              {intl.formatMessage({ id: 'QuickVenueHome.searchAnyOccasion' })}
+            </option>
+            {OCCASIONS.map(o => (
+              <option key={o} value={o}>
+                {intl.formatMessage({ id: `QuickVenueHome.searchOccasion.${o}` })}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span className={css.segDivider} aria-hidden="true" />
+        <label className={css.seg}>
+          <span className={css.segLabel}>
+            <FormattedMessage id="QuickVenueHome.searchWhere" />
+          </span>
+          <input
+            className={css.segInput}
+            value={values.where}
+            onChange={set('where')}
+            placeholder={intl.formatMessage({ id: 'QuickVenueHome.searchWherePlaceholder' })}
+          />
+        </label>
+        <span className={css.segDivider} aria-hidden="true" />
+        <label className={css.seg}>
+          <span className={css.segLabel}>
+            <FormattedMessage id="QuickVenueHome.searchWhen" />
+          </span>
+          <select className={css.segInput} value={values.month} onChange={set('month')}>
+            <option value="">{intl.formatMessage({ id: 'QuickVenueHome.searchAnyDate' })}</option>
+            {monthField
+              ? upcomingMonths(new Date(), 12).map(m => (
+                  <option key={m} value={m}>
+                    {monthLabel(m)}
+                  </option>
+                ))
+              : null}
+          </select>
+        </label>
+        <span className={css.segDivider} aria-hidden="true" />
+        <label className={classNames(css.seg, css.segGuests)}>
+          <span className={css.segLabel}>
+            <FormattedMessage id="QuickVenueHome.searchGuests" />
+          </span>
+          <input
+            className={css.segInput}
+            type="number"
+            min="1"
+            inputMode="numeric"
+            value={values.guests}
+            onChange={set('guests')}
+            placeholder={intl.formatMessage({ id: 'QuickVenueHome.searchGuestsPlaceholder' })}
+          />
+        </label>
+        <button type="submit" className={css.searchButton}>
+          <svg viewBox="0 0 16 16" aria-hidden="true" className={css.searchIcon}>
+            <circle cx="7" cy="7" r="5" />
+            <path d="M11 11l3.5 3.5" />
+          </svg>
+          <FormattedMessage id="QuickVenueHome.searchButton" />
+        </button>
+      </form>
+    </section>
+  );
+};
+
+/** Category icons, with Offers only and Filters on the right. */
 export const SectionQuickVenueCategories = props => (
   <section id={props.sectionId} className={css.categories}>
-    <CategoryBar />
+    <div className={css.categoriesInner}>
+      <CategoryBar compact className={css.categoryBar} />
+      <div className={css.categoryActions}>
+        <NamedLink
+          name="SearchPage"
+          to={{ search: '?pub_standard_price=1,100000000' }}
+          className={css.chip}
+        >
+          <FormattedMessage id="QuickVenueHome.offersOnly" />
+          <span className={css.toggle} aria-hidden="true" />
+        </NamedLink>
+        <NamedLink name="SearchPage" className={css.chip}>
+          <svg viewBox="0 0 16 16" aria-hidden="true" className={css.chipIcon}>
+            <path d="M2 4h12M4.5 8h7M7 12h2" />
+          </svg>
+          <FormattedMessage id="QuickVenueHome.filters" />
+        </NamedLink>
+      </div>
+    </div>
   </section>
 );
 
+/** Live offer card floating on the hero: the soonest real offer. */
+const HeroOfferCard = () => {
+  const [offer] = useUpcomingOffers(60, 1);
+  const intl = useIntl();
+  if (!offer) return null;
+  const { title } = offer.attributes;
+  const { standardPrice, savingPercent, offerDate } = getOfferDetails(offer);
+  const price = offer.attributes.price;
+  const days = daysUntil(offer.attributes.publicData.offer_date, todayIsoDate());
+  const money = v =>
+    intl.formatNumber(v, {
+      style: 'currency',
+      currency: price?.currency || 'AUD',
+      maximumFractionDigits: 0,
+    });
+  const image = offer.images?.[0];
+  return (
+    <NamedLink
+      name="ListingPage"
+      params={{
+        id: offer.id.uuid,
+        slug: (title || 'venue').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      }}
+      className={css.floatCard}
+    >
+      <span className={css.floatPhoto}>
+        {image ? (
+          <ResponsiveImage
+            rootClassName={css.floatImage}
+            alt=""
+            image={image}
+            variants={Object.keys(image.attributes?.variants || {})}
+            sizes="330px"
+          />
+        ) : null}
+        <span className={css.floatWhen}>
+          <FormattedMessage id="SectionUpcomingOffers.daysLeft" values={{ days }} />
+        </span>
+        {savingPercent ? <span className={css.floatSaving}>−{savingPercent}%</span> : null}
+      </span>
+      <span className={css.floatRow}>
+        <span className={css.floatText}>
+          <span className={css.floatName}>{title}</span>
+          <span className={css.floatMeta}>{offerDate}</span>
+        </span>
+        <span className={css.floatPrice}>
+          {standardPrice ? <s>{money(standardPrice)}</s> : null}
+          {price?.amount ? <b>{money(price.amount / 100)}</b> : null}
+        </span>
+      </span>
+      <span className={css.floatButton}>
+        <FormattedMessage id="QuickVenueHome.floatEnquire" />
+      </span>
+    </NamedLink>
+  );
+};
+
 /** Photo hero with headline and two calls to action. */
 export const SectionQuickVenueHero = props => {
-  const { sectionId, title, description } = props;
-  const consoleTitle = textOf(title);
-  const consoleDescription = textOf(description);
+  const { sectionId } = props;
 
   return (
     <section id={sectionId} className={css.heroWrap}>
@@ -45,13 +235,18 @@ export const SectionQuickVenueHero = props => {
         <div className={css.heroShade} aria-hidden="true" />
         <div className={css.heroContent}>
           <span className={css.heroPill}>
+            <span className={css.heroDot} aria-hidden="true" />
             <FormattedMessage id="QuickVenueHome.heroPill" />
           </span>
           <h1 className={css.heroTitle}>
-            {consoleTitle || <FormattedMessage id="QuickVenueHome.heroTitle" />}
+            <FormattedMessage id="QuickVenueHome.heroTitleLine1" />
+            <br />
+            <em className={css.heroAccent}>
+              <FormattedMessage id="QuickVenueHome.heroTitleLine2" />
+            </em>
           </h1>
           <p className={css.heroLead}>
-            {consoleDescription || <FormattedMessage id="QuickVenueHome.heroLead" />}
+            <FormattedMessage id="QuickVenueHome.heroLead" />
           </p>
           <div className={css.heroActions}>
             <NamedLink name="SearchPage" className={css.heroPrimary}>
@@ -61,52 +256,82 @@ export const SectionQuickVenueHero = props => {
               <FormattedMessage id="QuickVenueHome.heroSecondary" />
             </a>
           </div>
+          <dl className={css.heroStats}>
+            {['saving', 'free', 'click'].map(k => (
+              <div key={k}>
+                <dt>
+                  <FormattedMessage id={`QuickVenueHome.stat.${k}`} />
+                </dt>
+                <dd>
+                  <FormattedMessage id={`QuickVenueHome.stat.${k}Text`} />
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
+        <HeroOfferCard />
       </div>
     </section>
   );
 };
 
 const OCCASION_TILES = [
-  { id: 'wedding', search: '?pub_categoryLevel1=wedding', image: occasionWedding, large: true },
-  { id: 'celebration', search: '?pub_categoryLevel1=celebration', image: occasionCelebration },
-  { id: 'corporate', search: '?pub_categoryLevel1=corporate', image: occasionCorporate },
-  { id: 'dryHire', search: '?pub_categoryLevel1=dry-hire', image: heroCourtyard },
-  { id: 'garden', search: '?keywords=garden', image: heroGardenCeremony },
+  { id: 'wedding', category: 'wedding', image: occasionWedding, large: true },
+  { id: 'celebration', category: 'celebration', image: occasionCelebration },
+  { id: 'corporate', category: 'corporate', image: occasionCorporate },
+  { id: 'engagement', keywords: 'engagement', image: heroCourtyard },
+  { id: 'dinner', keywords: 'dinner', image: heroCoupleArch },
 ];
 
 /** "Find a venue for" – large photo tiles linking to search. */
 export const SectionQuickVenueOccasions = props => {
   const { sectionId } = props;
   const intl = useIntl();
+  const offers = useUpcomingOffers(365, 100);
+  const countFor = category =>
+    offers.filter(l => l.attributes?.publicData?.categoryLevel1 === category).length;
   return (
     <section id={sectionId} className={css.section}>
       <h2 className={css.sectionTitle}>
         <FormattedMessage id="QuickVenueHome.occasionsTitle" />
       </h2>
+      <p className={css.sectionSubtitle}>
+        <FormattedMessage id="QuickVenueHome.occasionsSubtitle" />
+      </p>
       <ul className={css.tiles}>
-        {OCCASION_TILES.map(t => (
-          <li key={t.id} className={t.large ? css.tileLarge : css.tileItem}>
-            <NamedLink name="SearchPage" to={{ search: t.search }} className={css.tile}>
-              <img
-                src={t.image}
-                alt={intl.formatMessage({ id: `QuickVenueHome.tile.${t.id}` })}
-                className={css.tileImage}
-                loading="lazy"
-              />
-              <span className={css.tileText}>
-                <span className={css.tileName}>
-                  <FormattedMessage id={`QuickVenueHome.tile.${t.id}`} />
-                </span>
-                {t.large ? (
-                  <span className={css.tileSub}>
-                    <FormattedMessage id="QuickVenueHome.tileWeddingSub" />
+        {OCCASION_TILES.map(t => {
+          const search = t.category
+            ? `?pub_categoryLevel1=${t.category}`
+            : `?keywords=${t.keywords}`;
+          const count = t.category ? countFor(t.category) : 0;
+          return (
+            <li key={t.id} className={t.large ? css.tileLarge : css.tileItem}>
+              <NamedLink name="SearchPage" to={{ search }} className={css.tile}>
+                {count > 0 ? (
+                  <span className={css.tileCount}>
+                    <FormattedMessage id="QuickVenueHome.tileCount" values={{ count }} />
                   </span>
                 ) : null}
-              </span>
-            </NamedLink>
-          </li>
-        ))}
+                <img
+                  src={t.image}
+                  alt={intl.formatMessage({ id: `QuickVenueHome.tile.${t.id}` })}
+                  className={css.tileImage}
+                  loading="lazy"
+                />
+                <span className={css.tileText}>
+                  <span className={css.tileName}>
+                    <FormattedMessage id={`QuickVenueHome.tile.${t.id}`} />
+                  </span>
+                  {t.large ? (
+                    <span className={css.tileSub}>
+                      <FormattedMessage id="QuickVenueHome.tileWeddingSub" />
+                    </span>
+                  ) : null}
+                </span>
+              </NamedLink>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
@@ -197,17 +422,43 @@ export const SectionQuickVenueVenueOwners = props => {
           <p className={css.ownersLead}>
             <FormattedMessage id="QuickVenueHome.ownersLead" />
           </p>
+          <ul className={css.ownersList}>
+            {[1, 2, 3].map(n => (
+              <li key={n}>
+                <span className={css.ownersTick} aria-hidden="true">
+                  ✓
+                </span>
+                <FormattedMessage id={`QuickVenueHome.ownersPoint${n}`} />
+              </li>
+            ))}
+          </ul>
           <div className={css.ownersActions}>
             <NamedLink name="NewListingPage" className={css.ownersPrimary}>
               <FormattedMessage id="QuickVenueHome.ownersPrimary" />
             </NamedLink>
-            <NamedLink name="SignupPage" className={css.ownersSecondary}>
+            <NamedLink name="VenueDashboardPage" className={css.ownersSecondary}>
               <FormattedMessage id="QuickVenueHome.ownersSecondary" />
             </NamedLink>
           </div>
         </div>
         <div className={css.ownersMedia}>
           <img src={occasionCorporate} alt="" className={css.ownersImage} loading="lazy" />
+          <div className={css.ownersDash} aria-hidden="true">
+            <span className={css.ownersCardLabel}>
+              <FormattedMessage id="QuickVenueHome.ownersDashLabel" />
+            </span>
+            <span className={css.ownersDashRow}>
+              <b>14</b>
+              <span>
+                <FormattedMessage id="QuickVenueHome.ownersDashUnit" />
+              </span>
+            </span>
+            <span className={css.ownersBars}>
+              {[30, 45, 35, 60, 90, 55].map((h, i) => (
+                <i key={i} style={{ height: `${h}%` }} className={i === 4 ? css.barOn : null} />
+              ))}
+            </span>
+          </div>
           <div className={css.ownersCard} aria-hidden="true">
             <span className={css.ownersCardLabel}>
               <FormattedMessage id="QuickVenueHome.ownersCardLabel" />
@@ -234,6 +485,7 @@ export const SectionQuickVenueVenueOwners = props => {
 };
 
 export const quickVenueSectionComponents = {
+  quickvenueSearch: { component: SectionQuickVenueSearch },
   quickvenueCategories: { component: SectionQuickVenueCategories },
   quickvenueHero: { component: SectionQuickVenueHero },
   quickvenueUpcomingOffers: { component: SectionUpcomingOffers },
@@ -244,39 +496,26 @@ export const quickVenueSectionComponents = {
 };
 
 /**
- * Takes the landing page data from Console and returns it with the QuickVenue sections in place.
- * Returns the data untouched if it has no sections (the fallback page is used then).
+ * Takes the landing page data from Console and returns it with the QuickVenue home page
+ * sections. Console supplies the page's SEO data; its sections are replaced so the page
+ * matches the QuickVenue design. Returns the data untouched if it has no sections (the
+ * fallback page is used then).
  */
 export const withQuickVenueSections = pageData => {
-  const sections = pageData?.sections;
-  if (!Array.isArray(sections)) {
+  if (!Array.isArray(pageData?.sections)) {
     return pageData;
   }
-  const hasId = id => sections.some(s => s?.sectionId === id);
-  const maybe = (id, sectionType) => (hasId(id) ? [] : [{ sectionType, sectionId: id }]);
-
-  const heroIndex = sections.findIndex(s => s?.sectionType === 'hero');
-  const consoleHero = heroIndex === 0 ? sections[0] : null;
-  const rest = consoleHero ? sections.slice(1) : sections;
-
-  const hero = {
-    ...(consoleHero || {}),
-    sectionType: 'quickvenueHero',
-    sectionId: consoleHero?.sectionId || 'hero',
-  };
-
   return {
     ...pageData,
     sections: [
-      ...maybe('categories', 'quickvenueCategories'),
-      hero,
-      ...maybe('upcoming-offers', 'quickvenueUpcomingOffers'),
-      ...maybe('date-offers', 'quickvenueOffersGrid'),
-      ...maybe('occasions', 'quickvenueOccasions'),
-      ...rest.slice(0, 1),
-      ...maybe('how-it-works', 'quickvenueHowItWorks'),
-      ...rest.slice(1),
-      ...maybe('for-venues', 'quickvenueVenueOwners'),
+      { sectionType: 'quickvenueSearch', sectionId: 'search' },
+      { sectionType: 'quickvenueCategories', sectionId: 'categories' },
+      { sectionType: 'quickvenueHero', sectionId: 'hero' },
+      { sectionType: 'quickvenueUpcomingOffers', sectionId: 'upcoming-offers' },
+      { sectionType: 'quickvenueOffersGrid', sectionId: 'date-offers' },
+      { sectionType: 'quickvenueOccasions', sectionId: 'occasions' },
+      { sectionType: 'quickvenueHowItWorks', sectionId: 'how-it-works' },
+      { sectionType: 'quickvenueVenueOwners', sectionId: 'for-venues' },
     ],
   };
 };

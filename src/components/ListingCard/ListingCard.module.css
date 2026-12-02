@@ -160,3 +160,33 @@
   right: 4px;
   z-index: 2;
 }
+
+/* QuickVenue: title with reply time, photo tag */
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.replyShort {
+  flex-shrink: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--colorInk);
+  white-space: nowrap;
+}
+
+.photoTag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.offerPrice {
+  font-weight: var(--fontWeightBold);
+  color: var(--colorInk);
+}

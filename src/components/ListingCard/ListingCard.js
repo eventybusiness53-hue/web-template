@@ -20,6 +20,7 @@ import {
 
 import { getListingCardTranslations } from './ListingCard.helpers';
 
+import { getReplyTime, replyTimeBucket } from '../../util/replyTime';
 import css from './ListingCard.module.css';
 
 const LazyImage = lazyLoadWithDimensions(ResponsiveImage, { nearViewportMargin: 600 });
@@ -96,8 +97,19 @@ const ListingCardImage = props => {
  * @param {string?} props.renderSizes for img/srcset
  * @param {Function?} props.setActiveListing
  * @param {boolean?} props.showAuthorInfo
+ * @param {{width: number, height: number}} [props.imageAspect] photo shape for this card
+ * @param {React.ReactNode} [props.photoTag] small label in the photo's bottom-left corner
+ * @param {boolean} [props.showReplyTime] venue's usual reply time next to the title
+ * @param {boolean} [props.showCapacity] "Up to N guests" in place of the venue name
  * @returns {JSX.Element} listing card to be used in search result panel etc.
  */
+// QuickVenue: venue capacity, from whichever capacity field the marketplace uses
+const CAPACITY_KEYS = ['max_guests', 'capacity', 'guest_capacity', 'maxGuests'];
+export const getCapacity = publicData => {
+  const key = CAPACITY_KEYS.find(k => Number(publicData?.[k]) > 0);
+  return key ? Number(publicData[key]) : null;
+};
+
 export const ListingCard = props => {
   const config = useConfiguration();
   const intl = props.intl || useIntl();
@@ -113,6 +125,10 @@ export const ListingCard = props => {
     showAuthorInfo = true,
     lazyLoadImage = true,
     actionSlot,
+    imageAspect,
+    photoTag,
+    showReplyTime = false,
+    showCapacity = false,
   } = props;
 
   const translations = getListingCardTranslations(listing, config, intl);
@@ -145,10 +161,17 @@ export const ListingCard = props => {
   const showListingImage = requireListingImage(foundListingTypeConfig);
 
   const {
-    aspectWidth = 1,
-    aspectHeight = 1,
+    aspectWidth: configAspectWidth = 1,
+    aspectHeight: configAspectHeight = 1,
     variantPrefix = 'listing-card',
   } = config.layout.listingImage;
+  // QuickVenue: a row can ask for its own photo shape (images are cropped to fill)
+  const aspectWidth = imageAspect?.width || configAspectWidth;
+  const aspectHeight = imageAspect?.height || configAspectHeight;
+
+  const reply = showReplyTime ? getReplyTime(listing?.author) : null;
+  const replyBucket = reply ? replyTimeBucket(reply.hours) : null;
+  const capacity = showCapacity ? getCapacity(publicData) : null;
 
   // Sets the listing as active in the search map when hovered (if the search map is enabled)
   const setActivePropsMaybe = setActiveListing
@@ -188,6 +211,7 @@ export const ListingCard = props => {
             setActivePropsMaybe={setActivePropsMaybe}
           />
         )}
+        {photoTag ? <span className={css.photoTag}>{photoTag}</span> : null}
         {savingPercent ? (
           <span className={css.savingBadge}>
             {intl.formatMessage({ id: 'OrderPanel.offerSaving' }, { percent: savingPercent })}
@@ -197,11 +221,23 @@ export const ListingCard = props => {
       <div className={css.info}>
         <div className={css.mainInfo}>
           {showListingImage && (
-            <div className={classNames(css.title, { [css.lightText]: darkMode })}>
-              {titleFormatted}
+            <div className={css.titleRow}>
+              <div className={classNames(css.title, { [css.lightText]: darkMode })}>
+                {titleFormatted}
+              </div>
+              {replyBucket ? (
+                <span className={css.replyShort}>
+                  {intl.formatMessage({ id: 'ListingCard.replyShort' }, { bucket: replyBucket })}
+                </span>
+              ) : null}
             </div>
           )}
-          {showAuthorInfo ? (
+          {capacity ? (
+            <div className={css.authorInfo}>
+              {intl.formatMessage({ id: 'ListingCard.capacity' }, { count: capacity })}
+            </div>
+          ) : null}
+          {showAuthorInfo && !capacity ? (
             <div className={classNames(css.authorInfo, { [css.lightText]: darkMode })}>
               {authorName}
             </div>
@@ -215,7 +251,13 @@ export const ListingCard = props => {
                 {formatWholeDollars(standardPrice, currency)}
               </span>
             ) : null}
-            {priceMessage}
+            {standardPrice && listing?.attributes?.price?.amount ? (
+              <span className={css.offerPrice}>
+                {formatWholeDollars(listing.attributes.price.amount / 100, currency)}
+              </span>
+            ) : (
+              priceMessage
+            )}
           </div>
         ) : null}
       </div>
