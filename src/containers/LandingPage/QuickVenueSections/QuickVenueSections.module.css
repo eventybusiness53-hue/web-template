@@ -2,6 +2,10 @@
 
 /* Shared page-width section */
 .section {
+  /* fill the page grid's column; auto margins alone shrink a grid item to its content */
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
   max-width: 1440px;
   margin: 0 auto;
   padding: 56px 24px 0;
@@ -32,11 +36,19 @@
 
 /* ================ Categories ================ */
 .categories {
+  /* fill the page grid's column; auto margins alone shrink a grid item to its content */
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
   background: var(--colorWhite);
 }
 
 /* ================ Hero ================ */
 .heroWrap {
+  /* fill the page grid's column; auto margins alone shrink a grid item to its content */
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
   max-width: 1440px;
   margin: 0 auto;
   padding: 16px 16px 0;
