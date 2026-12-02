@@ -63,6 +63,7 @@ export const NamedLink = withRouter(props => {
     params = {}, // pathParams
     title,
     ariaLabel,
+    ariaCurrent,
     // Link props
     to = {},
     children,
@@ -87,6 +88,7 @@ export const NamedLink = withRouter(props => {
 
   const focusHandlers = id && holdFocus ? { onFocus: handleFocus, onBlur: handleBlur } : {};
   const ariaLabelMaybe = ariaLabel ? { ['aria-label']: ariaLabel } : {};
+  const ariaCurrentMaybe = ariaCurrent ? { ['aria-current']: ariaCurrent } : {};
 
   // <a> element props
   const aElemProps = {
@@ -95,6 +97,7 @@ export const NamedLink = withRouter(props => {
     style,
     title,
     ...ariaLabelMaybe,
+    ...ariaCurrentMaybe,
     ...focusHandlers,
   };
 

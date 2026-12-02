@@ -20,6 +20,7 @@ import {
 import TopbarContainer from '../TopbarContainer/TopbarContainer';
 import FooterContainer from '../FooterContainer/FooterContainer';
 import SaveListingButton from '../SaveListingButton/SaveListingButton';
+import MobileTabBar from '../MobileTabBar/MobileTabBar';
 
 import CompareTable from './CompareTable';
 
@@ -133,6 +134,7 @@ export const SavedListingsPageComponent = props => {
           ) : null}
         </div>
       </LayoutSingleColumn>
+      <MobileTabBar active="saved" />
     </Page>
   );
 };

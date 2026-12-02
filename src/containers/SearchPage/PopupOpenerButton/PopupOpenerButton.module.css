@@ -95,3 +95,45 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ================ QuickVenue: filter chips ================ */
+.label,
+.labelSelected {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: var(--fontWeightSemiBold);
+
+  @media (--viewportMedium) {
+    height: 36px;
+    padding: 0 16px;
+    font-weight: var(--fontWeightSemiBold);
+  }
+}
+
+.label {
+  border: 1px solid #dddddd;
+  background: var(--colorWhite);
+  color: var(--colorInk);
+
+  &:hover,
+  &:focus {
+    border-color: var(--colorInk);
+    box-shadow: none;
+  }
+}
+
+.labelSelected {
+  border: 1px solid var(--colorInk);
+  background: var(--colorInk);
+  color: var(--colorWhite);
+
+  &:hover,
+  &:focus {
+    background: #000000;
+    border-color: #000000;
+    color: var(--colorWhite);
+  }
+}

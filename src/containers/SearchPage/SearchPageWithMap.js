@@ -32,6 +32,7 @@ import MainPanelHeader from './MainPanelHeader/MainPanelHeader';
 import OffersOnlyToggle from './OffersOnlyToggle/OffersOnlyToggle';
 import OfferMonthChips from './OfferMonthChips/OfferMonthChips';
 import CategoryBar from '../CategoryBar/CategoryBar';
+import MobileTabBar from '../MobileTabBar/MobileTabBar';
 import SearchFiltersSecondary from './SearchFiltersSecondary/SearchFiltersSecondary';
 import SearchFiltersPrimary from './SearchFiltersPrimary/SearchFiltersPrimary';
 import SearchFiltersMobile from './SearchFiltersMobile/SearchFiltersMobile';
@@ -502,6 +503,7 @@ export class SearchPageComponent extends Component {
             </div>
           </ModalInMobile>
         </div>
+        <MobileTabBar active="explore" />
       </Page>
     );
   }

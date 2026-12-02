@@ -109,3 +109,33 @@
   background-color: var(--marketplaceColor);
   border-color: var(--marketplaceColor);
 }
+
+/* ================ QuickVenue: price pins ================ */
+.root:hover .priceLabel,
+.root:hover .caret {
+  background-color: var(--colorInk);
+  border-color: var(--colorInk);
+  color: var(--colorWhite);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.root:hover .priceLabel {
+  transform: scale(1.06);
+}
+
+.priceLabel {
+  padding: 6px 12px;
+  border-color: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+  color: var(--colorInk);
+  font-size: 14px;
+  font-weight: var(--fontWeightBold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.mapLabelActive {
+  background-color: var(--colorInk);
+  border-color: var(--colorInk);
+  color: var(--colorWhite);
+  transform: scale(1.06);
+}

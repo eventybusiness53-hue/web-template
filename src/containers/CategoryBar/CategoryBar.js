@@ -97,7 +97,7 @@ const CategoryBar = props => {
                 name="SearchPage"
                 to={{ search: c.search }}
                 className={classNames(css.item, { [css.active]: isActive })}
-                aria-current={isActive ? 'page' : undefined}
+                ariaCurrent={isActive ? 'page' : undefined}
               >
                 <svg className={css.icon} viewBox="0 0 24 24" aria-hidden="true">
                   <path d={c.icon} />

@@ -1,0 +1,65 @@
+@import '../../styles/customMediaQueries.css';
+
+.spacer {
+  height: 72px;
+
+  @media (--viewportMedium) {
+    display: none;
+  }
+}
+
+.root {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid #ebebeb;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(8px);
+
+  @media (--viewportMedium) {
+    display: none;
+  }
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+  padding: 8px 4px;
+  color: var(--colorInkMuted);
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: var(--fontWeightSemiBold);
+
+  &:hover {
+    text-decoration: none;
+    color: var(--colorInk);
+  }
+}
+
+.active {
+  color: var(--marketplaceColor);
+
+  &:hover {
+    color: var(--marketplaceColor);
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

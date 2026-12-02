@@ -1,4 +1,5 @@
 import React from 'react';
+import MobileTabBar from '../MobileTabBar/MobileTabBar';
 import loadable from '@loadable/component';
 
 import { bool, object } from 'prop-types';
@@ -26,14 +27,17 @@ export const LandingPageComponent = props => {
   const { pageAssetsData, inProgress, error } = props;
 
   return (
-    <PageBuilder
-      pageAssetsData={withQuickVenueSections(pageAssetsData?.[camelize(ASSET_NAME)]?.data)}
-      inProgress={inProgress}
-      error={error}
-      fallbackPage={<FallbackPage error={error} />}
-      featuredListings={getFeaturedListingsProps(camelize(ASSET_NAME), props)}
-      options={{ sectionComponents: quickVenueSectionComponents }}
-    />
+    <>
+      <PageBuilder
+        pageAssetsData={withQuickVenueSections(pageAssetsData?.[camelize(ASSET_NAME)]?.data)}
+        inProgress={inProgress}
+        error={error}
+        fallbackPage={<FallbackPage error={error} />}
+        featuredListings={getFeaturedListingsProps(camelize(ASSET_NAME), props)}
+        options={{ sectionComponents: quickVenueSectionComponents }}
+      />
+      <MobileTabBar active="explore" />
+    </>
   );
 };
 
